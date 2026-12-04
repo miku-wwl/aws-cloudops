@@ -1,0 +1,35 @@
+# 重写前的 19 讲原版 PDF
+
+完整的原版 PDF 保存在 [`v1.0.0` 对应的历史提交](https://github.com/miku-wwl/aws-cloudops/tree/050c3ab1ce1baff22b5ddbb676f3968ea6a34058/archive/original-pdfs)。以下字节数与 SHA-256 已用原文件、Git 归档和 GitHub 下载件逐份核对。
+
+## 恢复
+
+在有完整 Git 历史的仓库中运行以下命令，可生成含全部原始路径的 ZIP。
+
+```powershell
+git archive --format=zip --output=aws-cloudops-original-pdfs.zip 050c3ab1ce1baff22b5ddbb676f3968ea6a34058 archive/original-pdfs/
+```
+
+## 档案索引
+
+| 原文件 | 字节数 | SHA-256 |
+|---|---:|---|
+| [A00-01_CloudOps_A00-01_Landing_Zone_高中讲义式实操重写.pdf](https://github.com/miku-wwl/aws-cloudops/blob/050c3ab1ce1baff22b5ddbb676f3968ea6a34058/archive/original-pdfs/A00-01_CloudOps_A00-01_Landing_Zone_%E9%AB%98%E4%B8%AD%E8%AE%B2%E4%B9%89%E5%BC%8F%E5%AE%9E%E6%93%8D%E9%87%8D%E5%86%99.pdf) | 640938 | `d0b33c9c712e7e92a08531197337cb1946966c91a75eedabcc6c316cceb5b729` |
+| [A01-01_Well-Architected_与可靠性_实操重写版.pdf](https://github.com/miku-wwl/aws-cloudops/blob/050c3ab1ce1baff22b5ddbb676f3968ea6a34058/archive/original-pdfs/A01-01_Well-Architected_%E4%B8%8E%E5%8F%AF%E9%9D%A0%E6%80%A7_%E5%AE%9E%E6%93%8D%E9%87%8D%E5%86%99%E7%89%88.pdf) | 317126 | `0bcd2f3147a1e97723362ce19b65c2fc9c094cdd71114da20d3b5a004dbb24ca` |
+| [A02-01_VPC_路由与NACL_高中讲义式实操重写.pdf](https://github.com/miku-wwl/aws-cloudops/blob/050c3ab1ce1baff22b5ddbb676f3968ea6a34058/archive/original-pdfs/A02-01_VPC_%E8%B7%AF%E7%94%B1%E4%B8%8ENACL_%E9%AB%98%E4%B8%AD%E8%AE%B2%E4%B9%89%E5%BC%8F%E5%AE%9E%E6%93%8D%E9%87%8D%E5%86%99.pdf) | 720143 | `6145ca342e3c2982cc23a61adbd37adb1996a21f1286ecd07c1348aa90f6d1a5` |
+| [A02-02_Security_Group_高中讲义式实操重写.pdf](https://github.com/miku-wwl/aws-cloudops/blob/050c3ab1ce1baff22b5ddbb676f3968ea6a34058/archive/original-pdfs/A02-02_Security_Group_%E9%AB%98%E4%B8%AD%E8%AE%B2%E4%B9%89%E5%BC%8F%E5%AE%9E%E6%93%8D%E9%87%8D%E5%86%99.pdf) | 301673 | `a3f2a3b1bb234359ab56a2c272609bdff5ebccd4e49b14eb8135e308922502ff` |
+| [A02-03_DNS_Endpoint_高中讲义式实操重写.pdf](https://github.com/miku-wwl/aws-cloudops/blob/050c3ab1ce1baff22b5ddbb676f3968ea6a34058/archive/original-pdfs/A02-03_DNS_Endpoint_%E9%AB%98%E4%B8%AD%E8%AE%B2%E4%B9%89%E5%BC%8F%E5%AE%9E%E6%93%8D%E9%87%8D%E5%86%99.pdf) | 741231 | `570e64900eb622e15654d250d769a34c4c6cb5091862764d93a50e312cf899f8` |
+| [A03-01_IAM_评估与STS_高中讲义式实操重写.pdf](https://github.com/miku-wwl/aws-cloudops/blob/050c3ab1ce1baff22b5ddbb676f3968ea6a34058/archive/original-pdfs/A03-01_IAM_%E8%AF%84%E4%BC%B0%E4%B8%8ESTS_%E9%AB%98%E4%B8%AD%E8%AE%B2%E4%B9%89%E5%BC%8F%E5%AE%9E%E6%93%8D%E9%87%8D%E5%86%99.pdf) | 789438 | `803ade9e5db6fa81dcacdae404ba4925782915e0f3737fd46336d25f646bc9c9` |
+| [A03-02_Federation_KMS_Secrets_高中讲义式实操重写.pdf](https://github.com/miku-wwl/aws-cloudops/blob/050c3ab1ce1baff22b5ddbb676f3968ea6a34058/archive/original-pdfs/A03-02_Federation_KMS_Secrets_%E9%AB%98%E4%B8%AD%E8%AE%B2%E4%B9%89%E5%BC%8F%E5%AE%9E%E6%93%8D%E9%87%8D%E5%86%99.pdf) | 671643 | `ab3850f620a63dd92021a17e604eb77aee62ffeded1d48ffd295d5256804ee1d` |
+| [A04-01_CloudWatch_Metrics_Alarms_高中讲义式实操重写.pdf](https://github.com/miku-wwl/aws-cloudops/blob/050c3ab1ce1baff22b5ddbb676f3968ea6a34058/archive/original-pdfs/A04-01_CloudWatch_Metrics_Alarms_%E9%AB%98%E4%B8%AD%E8%AE%B2%E4%B9%89%E5%BC%8F%E5%AE%9E%E6%93%8D%E9%87%8D%E5%86%99.pdf) | 788387 | `6e80f46326194974d499a42b55a51b2a0c255e99a74a1cf7b363c015fdfd0b2d` |
+| [A04-02_Logs_Insights_EventBridge_高中讲义式实操重写.pdf](https://github.com/miku-wwl/aws-cloudops/blob/050c3ab1ce1baff22b5ddbb676f3968ea6a34058/archive/original-pdfs/A04-02_Logs_Insights_EventBridge_%E9%AB%98%E4%B8%AD%E8%AE%B2%E4%B9%89%E5%BC%8F%E5%AE%9E%E6%93%8D%E9%87%8D%E5%86%99.pdf) | 698881 | `6ea573d8745991dff2e32dad4d53c0fd220bff0394d69b8373934d4fb4430200` |
+| [A05-01_SSM_运维与只读自动化_高中讲义式实操重写.pdf](https://github.com/miku-wwl/aws-cloudops/blob/050c3ab1ce1baff22b5ddbb676f3968ea6a34058/archive/original-pdfs/A05-01_SSM_%E8%BF%90%E7%BB%B4%E4%B8%8E%E5%8F%AA%E8%AF%BB%E8%87%AA%E5%8A%A8%E5%8C%96_%E9%AB%98%E4%B8%AD%E8%AE%B2%E4%B9%89%E5%BC%8F%E5%AE%9E%E6%93%8D%E9%87%8D%E5%86%99.pdf) | 663344 | `aa85210bdff7b9c357c848f92d3c5b2b11242474ddb67d288a4517f3fbb5a756` |
+| [A06-01_CloudTrail_Config_高中讲义式_实战重写_V2.pdf](https://github.com/miku-wwl/aws-cloudops/blob/050c3ab1ce1baff22b5ddbb676f3968ea6a34058/archive/original-pdfs/A06-01_CloudTrail_Config_%E9%AB%98%E4%B8%AD%E8%AE%B2%E4%B9%89%E5%BC%8F_%E5%AE%9E%E6%88%98%E9%87%8D%E5%86%99_V2.pdf) | 612675 | `3ea6e24ad6c93e78b5419a22809000244169cdefc25b1c2d2009d52fc8a66f78` |
+| [A06-02_Security_Hub_GuardDuty_数据保护_实战讲义_V3.pdf](https://github.com/miku-wwl/aws-cloudops/blob/050c3ab1ce1baff22b5ddbb676f3968ea6a34058/archive/original-pdfs/A06-02_Security_Hub_GuardDuty_%E6%95%B0%E6%8D%AE%E4%BF%9D%E6%8A%A4_%E5%AE%9E%E6%88%98%E8%AE%B2%E4%B9%89_V3.pdf) | 85689 | `e3ec5fc231fdc2d221616e88b2ccbbe5f3dd9789715031bf9661e523e46a6630` |
+| [A07-01_Backup_Restore_DR_高中讲义式_V3.pdf](https://github.com/miku-wwl/aws-cloudops/blob/050c3ab1ce1baff22b5ddbb676f3968ea6a34058/archive/original-pdfs/A07-01_Backup_Restore_DR_%E9%AB%98%E4%B8%AD%E8%AE%B2%E4%B9%89%E5%BC%8F_V3.pdf) | 784849 | `eff7dd3314f8c35b6df9ccae1cfed78463d96d35a36982316c26d8d4e9ca36c4` |
+| [A08-01_Incident_Response_RCA_高中物理式教学版_V4_Final.pdf](https://github.com/miku-wwl/aws-cloudops/blob/050c3ab1ce1baff22b5ddbb676f3968ea6a34058/archive/original-pdfs/A08-01_Incident_Response_RCA_%E9%AB%98%E4%B8%AD%E7%89%A9%E7%90%86%E5%BC%8F%E6%95%99%E5%AD%A6%E7%89%88_V4_Final.pdf) | 71690 | `cc5c17aa3f2fcf933103351f7318bec05938ccf64e7f7da70b85959461f32f44` |
+| [A09-01_Terraform_Plan_State_模块_高中物理式讲义_V2.pdf](https://github.com/miku-wwl/aws-cloudops/blob/050c3ab1ce1baff22b5ddbb676f3968ea6a34058/archive/original-pdfs/A09-01_Terraform_Plan_State_%E6%A8%A1%E5%9D%97_%E9%AB%98%E4%B8%AD%E7%89%A9%E7%90%86%E5%BC%8F%E8%AE%B2%E4%B9%89_V2.pdf) | 605725 | `13de21b8a607e16cf4157caafd9031f9a9767c63d29b7561b022e5d9ddde21d2` |
+| [A09-02_Remote_State_OIDC_Drift_高中物理式讲义_V2.pdf](https://github.com/miku-wwl/aws-cloudops/blob/050c3ab1ce1baff22b5ddbb676f3968ea6a34058/archive/original-pdfs/A09-02_Remote_State_OIDC_Drift_%E9%AB%98%E4%B8%AD%E7%89%A9%E7%90%86%E5%BC%8F%E8%AE%B2%E4%B9%89_V2.pdf) | 716964 | `f455a4b604f4b8567d86e69477dbaa2e55d729a082b9af4db3ad2145017f453b` |
+| [A10-01_TGW_VPN_企业DNS_高中物理式讲义_V3.pdf](https://github.com/miku-wwl/aws-cloudops/blob/050c3ab1ce1baff22b5ddbb676f3968ea6a34058/archive/original-pdfs/A10-01_TGW_VPN_%E4%BC%81%E4%B8%9ADNS_%E9%AB%98%E4%B8%AD%E7%89%A9%E7%90%86%E5%BC%8F%E8%AE%B2%E4%B9%89_V3.pdf) | 708741 | `c4a2c009535bb87065b95152d442f4e8ae7594fd40730290668f180b70c7c6a7` |
+| [A10-02_Control_Tower_AFT_LZA_高中物理式讲义_V3.pdf](https://github.com/miku-wwl/aws-cloudops/blob/050c3ab1ce1baff22b5ddbb676f3968ea6a34058/archive/original-pdfs/A10-02_Control_Tower_AFT_LZA_%E9%AB%98%E4%B8%AD%E7%89%A9%E7%90%86%E5%BC%8F%E8%AE%B2%E4%B9%89_V3.pdf) | 634394 | `11ae8dade17531f9f0e43bc1114f539a195d9d2f08efa65ad6d2ef1285f44629` |
+| [FIN-01_FinOps_成本回收_高中物理式讲义_V3.pdf](https://github.com/miku-wwl/aws-cloudops/blob/050c3ab1ce1baff22b5ddbb676f3968ea6a34058/archive/original-pdfs/FIN-01_FinOps_%E6%88%90%E6%9C%AC%E5%9B%9E%E6%94%B6_%E9%AB%98%E4%B8%AD%E7%89%A9%E7%90%86%E5%BC%8F%E8%AE%B2%E4%B9%89_V3.pdf) | 710206 | `a71d524bb207aebbae6c3388fef16374376bc7eb3376dd2af7da8250a6cea1fb` |

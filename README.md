@@ -7,27 +7,25 @@
 所有结论都附有可复现的证据：本地模型与单元测试、Terraform 测试与只读 plan、免费的只读 / 计算型 AWS API，
 以及已脱敏的真实控制台截图。内容按 2026 年 11 月的 AWS 官方文档与控制台核对。
 
-V1.0 是教材出版版，内容已冻结；在真实 AWS 账户中 apply 的实验留给 V1.1。
-V1.1 进行中（状态与费用台账见 [V1.1_PROGRESS.md](V1.1_PROGRESS.md)）：第 02 讲已完成真实 apply → 注入故障 → 恢复 → destroy。
+[V1.0 正式出版版](https://github.com/miku-wwl/aws-cloudops/releases/tag/v1.0.0)包含 19 讲、242 页，固定在 `v1.0.0`。
+V1.1 自 2026-11-19 起为 **PAUSED**。第 02 讲完成了真实 AWS apply、故障注入、恢复和 destroy，第 03 讲的 V1.1 实验已取消。[V1.1 进度与费用台账](V1.1_PROGRESS.md)列出了已验证范围和脱敏证据。
 
 ## 下载
 
-| 内容 | 位置 | 大小 |
+| 内容 | 正式出版版 v1.0.0 | 当前 main 学习版 |
 |---|---|---|
-| 19 讲 PDF 合集 | [Release v1.0.0](../../releases/tag/v1.0.0) 附件，或仓库内 [textbook/dist/AWS-CloudOps-19讲-PDF合集-2026-11.zip](<textbook/dist/AWS-CloudOps-19讲-PDF合集-2026-11.zip>) | 36 MB |
-| 全部可编辑源稿与实验工程 | 同上，或仓库内 [textbook/dist/AWS-CloudOps-19讲-源稿与实验工程-2026-11.zip](<textbook/dist/AWS-CloudOps-19讲-源稿与实验工程-2026-11.zip>) | 5 MB |
-| 单讲 PDF | [textbook/dist/pdf/](textbook/dist/pdf) | 19 个，共 242 页 |
+| 19 讲 PDF 合集 | [Release PDF ZIP](https://github.com/miku-wwl/aws-cloudops/releases/download/v1.0.0/AWS-CloudOps-19-PDF-2026-11.zip)，242 页 | [仓库 PDF ZIP](<textbook/dist/AWS-CloudOps-19讲-PDF合集-2026-11.zip>)，243 页 |
+| 可编辑源稿与实验工程 | [Release 源稿 ZIP](https://github.com/miku-wwl/aws-cloudops/releases/download/v1.0.0/AWS-CloudOps-19-sources-labs-2026-11.zip) | [仓库源稿 ZIP](<textbook/dist/AWS-CloudOps-19讲-源稿与实验工程-2026-11.zip>)，含第 02 讲 V1.1 证据 |
+| 单讲 PDF | [`v1.0.0` 单讲目录](https://github.com/miku-wwl/aws-cloudops/tree/v1.0.0/textbook/dist/pdf) | [当前单讲目录](textbook/dist/pdf/) |
 
-Release 附件名改为 ASCII（GitHub 会改写附件名中的中文），内容与仓库中的两个 ZIP 逐字节相同，SHA-256 见 Release 说明。
-在 GitHub 上打开仓库中的 ZIP 后，点击 “Download raw file” 也可下载。两个 ZIP 由 `textbook/tools/package.py` 生成，
-并与 `dist/pdf/` 和源稿逐字节校验一致（CI 每次推送都会重新校验）。
+`v1.0.0` Release 的 SHA-256 对应正式出版附件。`main` 的两份 ZIP 包含第 02 讲的 V1.1 更新，由 `python textbook/tools/package.py --verify` 逐条比对仓库文件。改写前的 19 份原版讲义见[历史档案与恢复说明](archive/original-pdfs/README.md)。
 
 ## 19 讲目录
 
 | 讲 | 编号 | 标题 | 页数 | PDF |
 |---|---|---|---|---|
 | 01 | A00-01 | Landing Zone：新账户如何从“能用”变成“受治理”？ | 22 | [PDF](<textbook/dist/pdf/A00-01_Landing_Zone_与_Control_Tower_4.0.pdf>) |
-| 02 | A01-01 | 可靠性：怎样证明一个 API“足够可靠”？ | 17 | [PDF](<textbook/dist/pdf/A01-01_Well-Architected_与可靠性.pdf>) |
+| 02 | A01-01 | 可靠性：怎样证明一个 API“足够可靠”？ | 18 | [PDF](<textbook/dist/pdf/A01-01_Well-Architected_与可靠性.pdf>) |
 | 03 | A02-01 | VPC 路由与 NACL：同一个 VPC，为什么仍然连不通？ | 15 | [PDF](<textbook/dist/pdf/A02-01_VPC_路由与_NACL.pdf>) |
 | 04 | A02-02 | 安全组：规则写对了，为什么不通？ | 12 | [PDF](<textbook/dist/pdf/A02-02_Security_Group_安全组.pdf>) |
 | 05 | A02-03 | DNS 与终端节点：解析成功，为何仍超时？ | 12 | [PDF](<textbook/dist/pdf/A02-03_DNS_与_VPC_终端节点.pdf>) |
@@ -55,7 +53,7 @@ aws-cloudops/
 ├── .gitignore                    构建产物、Terraform 缓存 / 状态、本机敏感文件都不入库
 ├── .gitattributes                文本文件一律 LF（*.ps1 为 CRLF），保证各平台检出与源稿 ZIP 逐字节一致
 ├── .github/workflows/ci.yml      离线 CI：ZIP 校验、Python unittest、Terraform fmt / validate / test
-├── archive/original-pdfs/        重写前的 19 讲原版讲义（只读存档）
+├── archive/original-pdfs/        原版讲义的历史位置、哈希与恢复说明
 └── textbook/
     ├── README.md                 源稿约定、截图与脱敏方法
     ├── PROGRESS.md               逐讲完成记录、2026 年核对过的新事实、V1.0 封版状态
