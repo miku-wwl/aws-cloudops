@@ -92,7 +92,7 @@ DynamoDB 表：0
 
 控制台的 AWS Backup → Settings 页给出同一结论（图 13-2）：本区域所有资源类型都已纳入（Service opt-in 全部 Enabled），DynamoDB 高级功能也已开启。
 
-![图 13-2｜AWS Backup 区域设置：DynamoDB 高级功能已启用；服务纳入列表中 DynamoDB 等资源类型均为 Enabled（2026-11-18 实拍，只读查看）](screenshots/bk-01-settings.jpg){.shot width=86%}
+![图 13-2｜AWS Backup 区域设置：DynamoDB 高级功能已启用；服务纳入列表中 DynamoDB 等资源类型均为 Enabled（2026-11-18 实拍，只读查看）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A07-01/screenshots/bk-01-settings.jpg){.shot width=86%}
 
 ::: {.opener}
 [二 · 时间]{.kicker}
@@ -223,7 +223,7 @@ resource "aws_backup_selection" "orders" {
 
 同一条规则在控制台的“创建备份计划”表单里就是图 13-5：开始时间 05:00、时区 UTC，开始窗口 1 小时，完成窗口 3 小时。两个窗口约束的是**作业**，与业务的 RTO 无关。
 
-![图 13-5｜创建备份计划的“备份窗口”部分，按 main.tf 的规则填写（示例值，未创建；2026-11-18 实拍）](screenshots/bk-02-plan-window.jpg){.shot width=66%}
+![图 13-5｜创建备份计划的“备份窗口”部分，按 main.tf 的规则填写（示例值，未创建；2026-11-18 实拍）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A07-01/screenshots/bk-02-plan-window.jpg){.shot width=66%}
 
 ```{.console title="terraform test 与只读 plan（本书实测输出，2026-11-18）"}
 $ terraform test

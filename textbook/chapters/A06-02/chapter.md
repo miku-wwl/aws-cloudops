@@ -93,7 +93,7 @@ AWS 托管密钥 aws/s3         AWS    Enabled
 
 三个服务在控制台里的入口页说的是同一件事（图 12-2）：GuardDuty 与 Security Hub CSPM 都处在“未启用、可试用 30 天”的状态；新 Security Hub 的入口页直接写明“过去的 Security Hub 现在叫 Security Hub CSPM”。试用期结束后按量计费，所以实验做完要记得关闭。
 
-![图 12-2｜GuardDuty、Security Hub CSPM 与新 Security Hub 的入口卡片：三者都提供 30 天试用；GuardDuty 对 AWS Backup 的恶意软件防护不在试用范围内（2026-11-18 实拍，均未启用）](screenshots/sec-01-landing-cards.jpg){.shot}
+![图 12-2｜GuardDuty、Security Hub CSPM 与新 Security Hub 的入口卡片：三者都提供 30 天试用；GuardDuty 对 AWS Backup 的恶意软件防护不在试用范围内（2026-11-18 实拍，均未启用）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A06-02/screenshots/sec-01-landing-cards.jpg){.shot}
 
 ::: pitfalls
 1. **样例 Finding 不是事件。** GuardDuty 控制台或 `create-sample-findings` 生成的样例，标题带 `[SAMPLE]`、详情里 `sample: true`，只用于测试展示、筛选和自动化流程。
@@ -204,7 +204,7 @@ Decrypt：同上，但调用者的身份策略允许 kms:Decrypt     allowed
 
 建桶页面能直接看到其中两层（图 12-5）：桶级 BPA 默认四项全开；默认加密只能在 SSE-S3、SSE-KMS、DSSE-KMS 之间选择，SSE-KMS 时 Bucket Key 默认启用。SSE-C 是逐个请求自带密钥的方式，不在这里配置——它是否被允许，由建桶后的桶属性决定。
 
-![图 12-5｜创建通用存储桶时的 BPA 与默认加密设置（默认值，未提交；2026-11-18 实拍）](screenshots/s3-01-bpa-encryption.jpg){.shot width=68%}
+![图 12-5｜创建通用存储桶时的 BPA 与默认加密设置（默认值，未提交；2026-11-18 实拍）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A06-02/screenshots/s3-01-bpa-encryption.jpg){.shot width=68%}
 
 :::: {.lab title="实验 12-3｜Terraform：密钥职责分离的数据桶（可选 GuardDuty）"}
 ::: labmeta

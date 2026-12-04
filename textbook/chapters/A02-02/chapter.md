@@ -85,9 +85,9 @@ Client（10.40.1.10）访问同一子网里的 Server（10.40.1.20:8080）超时
 
 每个 VPC 都有一个不能删除的默认安全组。本书账户的默认 VPC 中，它的入站规则只有一条：**全部流量，来源是它自己**；出站是全部流量到 0.0.0.0/0。
 
-![图 4-2｜默认安全组的入站规则：全部流量，来源为 sg-01a520207b99e1c36（本身）——挂了这个安全组的网卡之间彼此全通（us-east-1 实拍）](screenshots/sg-01-default-inbound.jpg){.shot}
+![图 4-2｜默认安全组的入站规则：全部流量，来源为 sg-01a520207b99e1c36（本身）——挂了这个安全组的网卡之间彼此全通（us-east-1 实拍）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A02-02/screenshots/sg-01-default-inbound.jpg){.shot}
 
-![图 4-3｜同一安全组的出站规则：全部流量到 0.0.0.0/0](screenshots/sg-02-default-outbound.png){.shot}
+![图 4-3｜同一安全组的出站规则：全部流量到 0.0.0.0/0](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A02-02/screenshots/sg-02-default-outbound.png){.shot}
 
 “自引用”的含义是：任何两块挂着这个安全组的网卡之间，所有协议、所有端口全部放行。启动实例时如果不指定安全组，实例就会挂上默认安全组——它和同 VPC 里所有同样“偷懒”的实例自动互通。生产账户通常用 AWS Config 规则检查默认安全组是否为空，并要求每个工作负载使用自己的安全组。
 
@@ -111,7 +111,7 @@ Client（10.40.1.10）访问同一子网里的 Server（10.40.1.20:8080）超时
 - sg-client 自己的规则**不会**被“加”到 Server 的安全组里，二者毫无关系。
 - 只匹配**私有 IP**。Client 如果经过 NAT 或公网地址来访问，引用规则不会匹配。
 
-![图 4-4｜在控制台为入站规则选择来源：可以输入 CIDR，也可以搜索安全组或前缀列表（示例值，未提交）](screenshots/sg-05-source-picker.png){.shot}
+![图 4-4｜在控制台为入站规则选择来源：可以输入 CIDR，也可以搜索安全组或前缀列表（示例值，未提交）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A02-02/screenshots/sg-05-source-picker.png){.shot}
 
 ## 引用的适用范围
 
@@ -189,7 +189,7 @@ Client（10.40.1.10）访问同一子网里的 Server（10.40.1.20:8080）超时
 
 前缀列表把一组 CIDR 打包成一个对象（`pl-…`），改一处、所有引用它的规则自动生效，非常适合“办公网出口”“合作方地址”这类会变化的名单。但要注意：一个 `max_entries = 20` 的前缀列表即使只写了 2 条，被安全组引用时也按 20 条计数。
 
-![图 4-7｜本书账户 us-east-1 中可用的托管前缀列表（AWS 托管）：S3、DynamoDB、EC2 Instance Connect、CloudFront 回源、Route 53 健康检查等（实拍）](screenshots/sg-06-prefix-lists.png){.shot}
+![图 4-7｜本书账户 us-east-1 中可用的托管前缀列表（AWS 托管）：S3、DynamoDB、EC2 Instance Connect、CloudFront 回源、Route 53 健康检查等（实拍）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A02-02/screenshots/sg-06-prefix-lists.png){.shot}
 
 ```{.console title="aws ec2 describe-managed-prefix-lists（AWS 托管，2026-11-17 实测，节选）"}
 pl-3b927c52   com.amazonaws.global.cloudfront.origin-facing   IPv4
@@ -309,7 +309,7 @@ Plan: 15 to add, 0 to change, 0 to destroy.
 测试里用到了 `override_during = plan`：mock provider 默认在 plan 阶段把资源 ID 这类“计算属性”留作未知值，断言就无法求值；打开这个选项并为前缀列表、子网提供 mock 默认值后，plan 阶段即可完成判断。
 :::
 
-![图 4-9｜控制台“创建安全组”：新安全组默认没有入站规则、有一条全部出站规则，页面对 0.0.0.0/0 的出站给出提示（示例值，未提交）](screenshots/sg-04-create-form.jpg){.shot}
+![图 4-9｜控制台“创建安全组”：新安全组默认没有入站规则、有一条全部出站规则，页面对 0.0.0.0/0 的出站给出提示（示例值，未提交）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A02-02/screenshots/sg-04-create-form.jpg){.shot}
 
 ::: {.opener}
 [六 · 故障分析]{.kicker}

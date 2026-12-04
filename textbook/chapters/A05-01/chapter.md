@@ -127,7 +127,7 @@ com.amazonaws.us-east-1.ssmmessages    Interface    6 个 AZ
 
 控制台给出的是同一个结论（图 10-3）：Fleet Manager 里受管节点为 0，横幅提示“可以启用 DHMC 自动纳管 EC2 实例”。另一条横幅是 2026 年的计费变化：高级实例层已经取消，混合 / 多云节点注册不再收费、不限数量，但自 2026-09-30 起对这些节点使用 Session Manager 或 Run Command 按次计费（EC2 实例不受影响）。
 
-![图 10-3｜Fleet Manager：受管节点 0；上方两条横幅分别是“高级实例层取消、混合节点按使用计费”与“可启用 DHMC 自动纳管 EC2”（2026-11-18 实拍）](screenshots/ssm-01-fleet-manager.jpg){.shot width=88%}
+![图 10-3｜Fleet Manager：受管节点 0；上方两条横幅分别是“高级实例层取消、混合节点按使用计费”与“可启用 DHMC 自动纳管 EC2”（2026-11-18 实拍）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A05-01/screenshots/ssm-01-fleet-manager.jpg){.shot width=88%}
 
 :::: {.lab title="实验 10-1｜ssmdiag：把四层前提写成可推理的模型"}
 ::: labmeta
@@ -212,7 +212,7 @@ PingStatus 来自 Agent 对 `ssm` 端点的 `UpdateInstanceInformation` 心跳�
 
 AWS 自带的 `AWS-RunShellScript` 接受一个 `commands` 参数——任何能运行它的人都能执行任意命令（本书实测：文档版本 1，模式 1.2，平台 Linux/MacOS，参数 commands、workingDirectory、executionTimeout=3600）。本章的诊断文档反其道而行：**命令写死在文档里，没有参数**，调用者只能决定“对哪台机器运行”，不能决定“运行什么”。
 
-![图 10-6｜Run Command 选中 AWS-RunShellScript 后，“Commands”是一个自由文本框——能运行这个文档的人就能执行任意命令（示例命令，未提交；2026-11-18 实拍）](screenshots/ssm-05-runshellscript.jpg){.shot width=64%}
+![图 10-6｜Run Command 选中 AWS-RunShellScript 后，“Commands”是一个自由文本框——能运行这个文档的人就能执行任意命令（示例命令，未提交；2026-11-18 实拍）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A05-01/screenshots/ssm-05-runshellscript.jpg){.shot width=64%}
 
 ```{.hcl title="labs/03-terraform/main.tf（节选）· 不可注入的诊断文档"}
 resource "aws_ssm_document" "diagnostics" {
@@ -286,9 +286,9 @@ P10  iam:PassRole                 预期=implicitDeny AWS=implicitDeny ✓  Pass
 
 本书账户的会话首选项仍是默认值（图 10-7）：空闲超时 20 分钟、没有最长会话时长、未指定 Run As、未启用 KMS 加密与会话日志——也就是说，此时开出的会话**不留下任何内容记录**。控制台里点 Just-in-time node access，会先进入 Systems Manager 统一控制台的启用页（图 10-8）：启用它会在本区域开启 DHMC 检查并每天修正漂移、每 12 小时采集清单、每 14 天自动更新 Agent——都是账户级变更，应先评估再启用。旧版 Session Manager 页面将于 2026-12-31 停用，功能并入统一控制台。
 
-![图 10-7｜Session Manager 首选项（只读查看）：空闲超时 20 分钟，KMS 加密与 CloudWatch 会话日志均未启用；顶部横幅提示旧版页面 2026-12-31 停用（2026-11-18 实拍）](screenshots/ssm-03-session-prefs.jpg){.shot width=66%}
+![图 10-7｜Session Manager 首选项（只读查看）：空闲超时 20 分钟，KMS 加密与 CloudWatch 会话日志均未启用；顶部横幅提示旧版页面 2026-12-31 停用（2026-11-18 实拍）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A05-01/screenshots/ssm-03-session-prefs.jpg){.shot width=66%}
 
-![图 10-8｜启用统一控制台前的说明页：DHMC 检查（每天修正漂移）、每 12 小时采集清单、每 14 天更新 Agent（未点击启用；2026-11-18 实拍）](screenshots/ssm-04-unified-console.jpg){.shot}
+![图 10-8｜启用统一控制台前的说明页：DHMC 检查（每天修正漂移）、每 12 小时采集清单、每 14 天更新 Agent（未点击启用；2026-11-18 实拍）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A05-01/screenshots/ssm-04-unified-console.jpg){.shot}
 
 ::: {.opener}
 [六 · 实操]{.kicker}

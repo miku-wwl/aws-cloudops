@@ -155,7 +155,7 @@ CI 操作者成功执行了 `sts:AssumeRole`，变成了角色 a06-sts-reader。
 
 本书账户里有一个现成的例子：RDS 的服务关联角色，它的信任策略只允许 RDS 服务来扮演。
 
-![图 6-4｜AWSServiceRoleForRDS 的信任关系：Principal 为服务 rds.amazonaws.com，Action 为 sts:AssumeRole；“Last activity 42 minutes ago”说明 RDS 刚刚扮演过它（实拍）](screenshots/iam-01-trust-rds.jpg){.shot}
+![图 6-4｜AWSServiceRoleForRDS 的信任关系：Principal 为服务 rds.amazonaws.com，Action 为 sts:AssumeRole；“Last activity 42 minutes ago”说明 RDS 刚刚扮演过它（实拍）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A03-01/screenshots/iam-01-trust-rds.jpg){.shot}
 
 ## 角色会话与审计
 
@@ -166,7 +166,7 @@ CI 操作者成功执行了 `sts:AssumeRole`，变成了角色 a06-sts-reader。
 - **会话策略**：扮演时可以用 `--policy` 再传一个策略，进一步收窄这次会话的权限（实验场景 S7）。
 - **审计**：`AssumeRole` 是 CloudTrail **管理事件**，Event History 中可以直接查到；而 `s3:GetObject` 是**数据事件**，默认不记录，Event History 里永远查不到它。
 
-![图 6-5｜CloudTrail Event history 按事件名 AssumeRole 过滤：每小时一次的记录来自 RDS 服务扮演其服务关联角色（实拍，us-east-1）](screenshots/ct-01-assumerole-events.jpg){.shot}
+![图 6-5｜CloudTrail Event history 按事件名 AssumeRole 过滤：每小时一次的记录来自 RDS 服务扮演其服务关联角色（实拍，us-east-1）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A03-01/screenshots/ct-01-assumerole-events.jpg){.shot}
 
 ```{.console title="aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,AttributeValue=AssumeRole（2026-11-17 实测，解析后）"}
 2026-11-17T07:44:51Z AssumeRole AWSService rds.amazonaws.com AWSServiceRoleForRDS 会话名=CRUM readOnly=True managementEvent=True

@@ -216,9 +216,9 @@ ConfigBaseline                arn:aws:controltower:us-east-1::baseline/1QBGH2G48
 
 还有两个容易被忽略的事实。第一，**预防性控制全球生效**，而检测与主动控制只在 Control Tower 支持且受治理的区域工作——没有纳入治理的区域里，资源照样能建，只是没人检查。第二，控制按“指导级别”分为强制（mandatory）、强烈建议与可选；强制控制随 Landing Zone 自动启用，Terraform 的 `aws_controltower_control` 只能管理后两类（以及 Region deny）。
 
-![图 1-4｜Control Catalog 首页：按行为统计的控制数量（69 预防 / 1309 检测 / 235 主动）。尚未启用 Control Tower 时也可以浏览目录](screenshots/ct-05-control-catalog.jpg){.shot}
+![图 1-4｜Control Catalog 首页：按行为统计的控制数量（69 预防 / 1309 检测 / 235 主动）。尚未启用 Control Tower 时也可以浏览目录](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A00-01/screenshots/ct-05-control-catalog.jpg){.shot}
 
-![图 1-5｜单条控制的详情：行为 Preventive、实现为服务控制策略（SCP）、API 标识为 Control Catalog ARN，旧式别名 AWS-GR_… 仍可使用](screenshots/ct-06-control-detail.jpg){.shot}
+![图 1-5｜单条控制的详情：行为 Preventive、实现为服务控制策略（SCP）、API 标识为 Control Catalog ARN，旧式别名 AWS-GR_… 仍可使用](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A00-01/screenshots/ct-06-control-detail.jpg){.shot}
 
 ::: think
 既然预防性控制最“硬”，为什么不把所有规则都写成 SCP？提示：(1) 一条 SCP 最长 5,120 个字符，一个 OU 最多直接挂 5 条 SCP；(2) SCP 只能在请求时依据请求上下文做判断，看不到“现存资源已经处于什么状态”；(3) 规则写错时，预防性控制会直接阻断生产变更，检测性控制只会告警；(4) 主动控制能在 CI 阶段就给出反馈，修复成本最低。
@@ -255,9 +255,9 @@ ConfigBaseline                arn:aws:controltower:us-east-1::baseline/1QBGH2G48
 
 **Region deny 控制**（AWS-GR_REGION_DENY）走得更远：它用 SCP 拒绝对未受治理区域的访问（全球性服务等少数操作除外）。开启前必须确认那些区域里没有正在运行的资源，否则业务会立即收到 AccessDenied。
 
-![图 1-6｜控制台向导第 1 步：Home Region 由当前控制台区域决定且不可选；附加受治理区域按需添加](screenshots/ct-02-setup-regions.jpg){.shot}
+![图 1-6｜控制台向导第 1 步：Home Region 由当前控制台区域决定且不可选；附加受治理区域按需添加](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A00-01/screenshots/ct-02-setup-regions.jpg){.shot}
 
-![图 1-7｜第 1 步下半部分：Region deny 默认“未启用”，并带有醒目的警告；“自动账户注册”默认开启](screenshots/ct-03-region-deny.jpg){.shot}
+![图 1-7｜第 1 步下半部分：Region deny 默认“未启用”，并带有醒目的警告；“自动账户注册”默认开启](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A00-01/screenshots/ct-03-region-deny.jpg){.shot}
 
 图 1-7 下方的**自动账户注册（Automatic account enrollment）**对应 API 中的 `remediationTypes = ["INHERITANCE_DRIFT"]`：账户被移入一个已注册的 OU 时，Control Tower 自动为它应用目标 OU 的基线和控制，并移除原 OU 遗留的控制。建议保持开启。
 
@@ -365,7 +365,7 @@ ConfigBaseline                arn:aws:controltower:us-east-1::baseline/1QBGH2G48
 
 本书的实验账户属于第一行：它不在任何组织中，Control Tower 首页因此只显示“Enable AWS Control Tower”入口（图 1-9）。
 
-![图 1-9｜未启用 Control Tower 的账户首页：右侧入口同时提供“在现有组织中启用控制”与“完整设置”两条路线（us-east-1，账户 ID 已脱敏）](screenshots/ct-01-landing.jpg){.shot}
+![图 1-9｜未启用 Control Tower 的账户首页：右侧入口同时提供“在现有组织中启用控制”与“完整设置”两条路线（us-east-1，账户 ID 已脱敏）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A00-01/screenshots/ct-01-landing.jpg){.shot}
 
 ::: {.opener}
 [六 · 实操：控制台走查]{.kicker}
@@ -379,7 +379,7 @@ ConfigBaseline                arn:aws:controltower:us-east-1::baseline/1QBGH2G48
 
 控制台向导共四步：**① 设置偏好**（Home Region、附加受治理区域、Region deny、自动账户注册）→ **② 创建 OU** → **③ 配置服务集成（可选）** → **④ 审阅并启用**。第 1 步的界面已在图 1-6、图 1-7 中展示，这里看第 2 步。
 
-![图 1-10｜第 2 步“创建组织单元”：说明当前账户将成为新组织的管理账户，且之后不能更换；建议的 Security（基础）与 Sandbox（推荐）两个 OU 尚未创建](screenshots/ct-04-create-org.jpg){.shot}
+![图 1-10｜第 2 步“创建组织单元”：说明当前账户将成为新组织的管理账户，且之后不能更换；建议的 Security（基础）与 Sandbox（推荐）两个 OU 尚未创建](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A00-01/screenshots/ct-04-create-org.jpg){.shot}
 
 ::: safety
 第 2 步右下角的 **Create Organization** 会**立即**调用 AWS Organizations 创建组织和 OU，而不是等到第 4 步才统一提交。对独立账户来说，这一步之后它就成了管理账户，而且管理账户不能更换。本书的走查到此为止，没有点击该按钮——这也是为什么第 3、4 步没有实拍截图。

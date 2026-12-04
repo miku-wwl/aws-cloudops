@@ -74,7 +74,7 @@ AWS 在 2025—2026 年调整了事故工具链，选型时要知道：**CloudWa
 
 在本书账户的控制台里，investigations 位于 CloudWatch → AI Operations（图 14-2）：页面顶部提示“需要先为账户完成初始配置”（创建调查组）才能发起调查；四步流程——创建调查、收集发现、审阅建议、关闭归档——与图 14-1 的五步法是同一套思路。
 
-![图 14-2｜CloudWatch → AI Operations → Investigations：账户尚未完成初始配置，调查数为 0（2026-11-18 实拍，未配置）](screenshots/cw-01-investigations.jpg){.shot width=84%}
+![图 14-2｜CloudWatch → AI Operations → Investigations：账户尚未完成初始配置，调查数为 0（2026-11-18 实拍，未配置）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A08-01/screenshots/cw-01-investigations.jpg){.shot width=84%}
 
 ::: {.opener}
 [二 · 现象到层次]{.kicker}

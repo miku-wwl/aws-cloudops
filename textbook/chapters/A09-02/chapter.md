@@ -110,7 +110,7 @@ subtitle: 一次 CI 部署要连续通过审批、身份、权限、锁四道控
 
 信任链的起点是账户里的 OIDC 身份提供商（图 16-2）：颁发者 `https://token.actions.githubusercontent.com`，受众 `sts.amazonaws.com`；本书账户里还没有任何身份提供商，表单只填写、未创建。新格式的 sub 带上了所有者与仓库的数字 ID，仓库被删除后同名重建也不会继承信任（第 07 讲）。环境与 PR 类型的 sub **不含分支**，Access Analyzer 会据此给出警告。把两份信任策略交给它校验（`labs/03-workflow`，免费）：
 
-![图 16-2｜IAM 添加 OpenID Connect 身份提供商：GitHub Actions 的颁发者 URL 与受众（示例填写，未创建；2026-11-18 实拍）](screenshots/iam-01-oidc-provider.jpg){.shot width=80%}
+![图 16-2｜IAM 添加 OpenID Connect 身份提供商：GitHub Actions 的颁发者 URL 与受众（示例填写，未创建；2026-11-18 实拍）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A09-02/screenshots/iam-01-oidc-provider.jpg){.shot width=80%}
 
 ```{.console title="bash validate.sh（Access Analyzer，本书实测输出，2026-11-18）"}
 == trust-plan-role.json（sub = …:pull_request）

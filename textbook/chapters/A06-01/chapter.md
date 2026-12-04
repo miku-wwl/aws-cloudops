@@ -107,9 +107,9 @@ subtitle: 一次变更会留下三份证据：CloudTrail 记录行为，S3 API �
 
 在控制台的 Event history 里打开同一条事件：Details 区回答“谁、何时、从哪里、用哪把密钥”（图 11-3），Event record 是完整 JSON（图 11-4）。注意两处时间的差别：列表与 Details 显示浏览器本地时间（22:31:31，UTC+13:00），JSON 里的 `eventTime` 是 UTC（09:31:31Z）——写时间线时一律用 UTC。
 
-![图 11-3｜Event history 中的一条 TestEventPattern 事件：只读调用（Read-only = true），没有引用任何资源（2026-11-18 实拍；用户名、访问密钥、源 IP 已在页面中替换为示例值）](screenshots/ct-01-event-details.jpg){.shot}
+![图 11-3｜Event history 中的一条 TestEventPattern 事件：只读调用（Read-only = true），没有引用任何资源（2026-11-18 实拍；用户名、访问密钥、源 IP 已在页面中替换为示例值）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A06-01/screenshots/ct-01-event-details.jpg){.shot}
 
-![图 11-4｜同一事件的 Event record：userIdentity 给出身份类型与密钥，requestParameters 记录了模式与事件原文（2026-11-18 实拍；账户号、用户名、访问密钥、IP 已替换）](screenshots/ct-02-event-record.jpg){.shot width=76%}
+![图 11-4｜同一事件的 Event record：userIdentity 给出身份类型与密钥，requestParameters 记录了模式与事件原文（2026-11-18 实拍；账户号、用户名、访问密钥、IP 已替换）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A06-01/screenshots/ct-02-event-record.jpg){.shot width=76%}
 
 :::: {.lab title="实验 11-1｜ctquery：只读查询事件历史，输出前自动脱敏"}
 ::: labmeta
@@ -205,7 +205,7 @@ EventName=PutBucketTagging，最近 2160 小时，us-east-1：0 条
 
 控制台的设置向导把前两行做成了表单（图 11-7）：记录策略选“特定资源类型”、资源类型 AWS S3 Bucket、频率 Continuous，角色用已有的服务关联角色。向导第三步才会真正创建记录器和投递通道——本书只填表、没有确认。
 
-![图 11-7｜AWS Config 设置向导第 1 步：只记录 S3 桶、连续记录、使用服务关联角色（示例值，未确认创建；2026-11-18 实拍）](screenshots/cfg-01-recording.jpg){.shot width=62%}
+![图 11-7｜AWS Config 设置向导第 1 步：只记录 S3 桶、连续记录、使用服务关联角色（示例值，未确认创建；2026-11-18 实拍）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A06-01/screenshots/cfg-01-recording.jpg){.shot width=62%}
 
 两条硬约束：一个账户的一个区域只能有**一个客户托管的配置记录器**（AWS 服务还可以创建自己的服务关联记录器），已有时要复用而不是再建；S3_BUCKET_TAGGED 在部分区域不可用（官方列出的例外包括 Asia Pacific (New Zealand)、Mexico (Central)、GovCloud 等），选区域前先查规则页。
 

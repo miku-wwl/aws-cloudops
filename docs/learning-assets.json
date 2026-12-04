@@ -1,0 +1,132 @@
+{
+  "archive": {
+    "tag": "archive/pre-learning-slim-2026-12-05",
+    "source": "cdcf7377436a5fe06cf89d809887447ac5344665"
+  },
+  "markdown": [
+    "README.md",
+    "archive/original-pdfs/README.md",
+    "docs/HISTORICAL_ARCHIVE.md",
+    "textbook/README.md",
+    "textbook/chapters/A00-01/chapter.md",
+    "textbook/chapters/A01-01/chapter.md",
+    "textbook/chapters/A02-01/chapter.md",
+    "textbook/chapters/A02-02/chapter.md",
+    "textbook/chapters/A02-03/chapter.md",
+    "textbook/chapters/A03-01/chapter.md",
+    "textbook/chapters/A03-02/chapter.md",
+    "textbook/chapters/A04-01/chapter.md",
+    "textbook/chapters/A04-02/chapter.md",
+    "textbook/chapters/A05-01/chapter.md",
+    "textbook/chapters/A06-01/chapter.md",
+    "textbook/chapters/A06-02/chapter.md",
+    "textbook/chapters/A07-01/chapter.md",
+    "textbook/chapters/A08-01/chapter.md",
+    "textbook/chapters/A09-01/chapter.md",
+    "textbook/chapters/A09-02/chapter.md",
+    "textbook/chapters/A10-01/chapter.md",
+    "textbook/chapters/A10-02/chapter.md",
+    "textbook/chapters/FIN-01/chapter.md"
+  ],
+  "pdfs": [
+    {
+      "path": "textbook/dist/pdf/A00-01_Landing_Zone_与_Control_Tower_4.0.pdf",
+      "pages": 22,
+      "sha256": "02e9e0af46b49be4ea11c4fd859924e1d814ac20bac30155be27a866a6e871bf"
+    },
+    {
+      "path": "textbook/dist/pdf/A01-01_Well-Architected_与可靠性.pdf",
+      "pages": 18,
+      "sha256": "35ae50c2f2b11c984fb7a4462b91e5091493fdebb69f16478b8ed021ccb37085"
+    },
+    {
+      "path": "textbook/dist/pdf/A02-01_VPC_路由与_NACL.pdf",
+      "pages": 15,
+      "sha256": "05316904c72c0f4989e076db3be6b507394f4883a1a8faa96067257ea21938c0"
+    },
+    {
+      "path": "textbook/dist/pdf/A02-02_Security_Group_安全组.pdf",
+      "pages": 12,
+      "sha256": "ca490e53966410805cb0319d38438b9076f4203a2d8c4280816412c1008cc355"
+    },
+    {
+      "path": "textbook/dist/pdf/A02-03_DNS_与_VPC_终端节点.pdf",
+      "pages": 12,
+      "sha256": "6b10ab10f4ab0c410230a8b314c55ee37546d6bee453cc3f862e00d7b86307d3"
+    },
+    {
+      "path": "textbook/dist/pdf/A03-01_IAM_评估与_STS.pdf",
+      "pages": 12,
+      "sha256": "8c7621d59ef620ad73a443df34d370e1c781c0add2322fce1f3bc0dd3d877a2d"
+    },
+    {
+      "path": "textbook/dist/pdf/A03-02_联邦身份_KMS_与_Secrets.pdf",
+      "pages": 13,
+      "sha256": "ac55184013edcd436243196f51f11e338cbd5a33a29ac61a1c83d7d30397e077"
+    },
+    {
+      "path": "textbook/dist/pdf/A04-01_CloudWatch_指标与告警.pdf",
+      "pages": 12,
+      "sha256": "abf98a1af4a3a455145e4c304ad2fa7ad35a11fc93ecada39149b80f76480b8a"
+    },
+    {
+      "path": "textbook/dist/pdf/A04-02_Logs_Insights_与_EventBridge.pdf",
+      "pages": 17,
+      "sha256": "04bce665e9e34f6e60206d3b4b2adb567a13440efce0a5722fcf777504dc34fc"
+    },
+    {
+      "path": "textbook/dist/pdf/A05-01_Systems_Manager_无SSH运维.pdf",
+      "pages": 16,
+      "sha256": "d2c53708e00819656f4dfa538e9df04956f57c1db3c3c447e307049a9b88cb1b"
+    },
+    {
+      "path": "textbook/dist/pdf/A06-01_CloudTrail_与_Config.pdf",
+      "pages": 14,
+      "sha256": "e55d91e6fcc1e10818a9d566558584009a39f1b9019aa0b67bf4a1c8d1e98ebf"
+    },
+    {
+      "path": "textbook/dist/pdf/A06-02_安全检测与数据保护.pdf",
+      "pages": 11,
+      "sha256": "a22d1aef2c4e7c2cd66186a28abfc8d458c202511eb196a62b3b2d6307b4e882"
+    },
+    {
+      "path": "textbook/dist/pdf/A07-01_备份恢复与灾备.pdf",
+      "pages": 11,
+      "sha256": "0b00ad8ceaa33ce2cb088404aecf0423848c48787cfe5a31c869992ad8ae6596"
+    },
+    {
+      "path": "textbook/dist/pdf/A08-01_事故响应与根因分析.pdf",
+      "pages": 10,
+      "sha256": "d64d0c16f4c853ee76cec830f96a1b84e13405bfe61613eae46c693d19216732"
+    },
+    {
+      "path": "textbook/dist/pdf/A09-01_Terraform_计划_状态_模块.pdf",
+      "pages": 8,
+      "sha256": "e05cc29f569a8cbf0a86d355d1cd2121c1151b98fe314133dddc43fe10b39ce0"
+    },
+    {
+      "path": "textbook/dist/pdf/A09-02_远程状态_OIDC_与漂移.pdf",
+      "pages": 8,
+      "sha256": "14d667779183197465f3d3383ef789381010f8a44c8156d2532d2d1187cacfff"
+    },
+    {
+      "path": "textbook/dist/pdf/A10-01_TGW_VPN_与企业DNS.pdf",
+      "pages": 11,
+      "sha256": "e5e9e8e0a6e3172e1c1b16a453f9d18367e156047e7816959b0439d02f1b1da2"
+    },
+    {
+      "path": "textbook/dist/pdf/A10-02_Control_Tower_AFT_与_LZA.pdf",
+      "pages": 11,
+      "sha256": "b2c141db67a7af24a36098017758c656465a0ffcf3ae641d7fad82f17f80ce94"
+    },
+    {
+      "path": "textbook/dist/pdf/FIN-01_FinOps_成本回收.pdf",
+      "pages": 10,
+      "sha256": "9595d5455b19acb47d4ab54469218003879ad7d9e17b4aacf2cd670fcf97857e"
+    }
+  ],
+  "pdfZip": {
+    "path": "textbook/dist/AWS-CloudOps-19讲-PDF合集-2026-11.zip",
+    "sha256": "38760a5fc767ce0ca1bbcabc616d92803db9499cd03e89bf7f98cb85da2f3ec9"
+  }
+}

@@ -115,9 +115,9 @@ Client 在 10.20.1.0/24，Server 在 10.20.2.0/24，两台机器在同一个 VPC
 
 本书实验账户里只有一个默认 VPC。它的资源图（图 3-3）把关系画得很清楚：6 个子网都没有显式关联，全部落到唯一一张主路由表上，而这张表把 `0.0.0.0/0` 指向了 Internet Gateway。
 
-![图 3-3｜默认 VPC 的资源图：us-east-1a～1f 六个子网 → 1 张主路由表 → 1 个 Internet Gateway（2026-11-17 实拍）](screenshots/vpc-02-resource-map.png){.shot}
+![图 3-3｜默认 VPC 的资源图：us-east-1a～1f 六个子网 → 1 张主路由表 → 1 个 Internet Gateway（2026-11-17 实拍）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A02-01/screenshots/vpc-02-resource-map.png){.shot}
 
-![图 3-4｜这张主路由表的路由：0.0.0.0/0 → igw、172.31.0.0/16 → local；“Explicit subnet associations”为空，说明子网都是隐式关联](screenshots/vpc-03-route-table.jpg){.shot}
+![图 3-4｜这张主路由表的路由：0.0.0.0/0 → igw、172.31.0.0/16 → local；“Explicit subnet associations”为空，说明子网都是隐式关联](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A02-01/screenshots/vpc-03-route-table.jpg){.shot}
 
 同样的信息也可以用 CLI 读出来。注意 `Origin` 字段：`CreateRouteTable` 表示创建路由表时自动生成的 local 路由，`CreateRoute` 表示后来添加的路由。
 
@@ -165,7 +165,7 @@ NACL：按规则号从小到大逐条比对，第一条匹配即生效；都不�
 
 每个 NACL 都带有一条不可删除的 `*` 规则兜底拒绝；在 API 中它的编号是 32767。默认 VPC 的默认 NACL 在 #100 放行了全部流量（图 3-6），而**新建的自定义 NACL 只有 `*` 规则，默认拒绝一切**——把子网换到一个新建的 NACL 上，所有流量会立刻中断。
 
-![图 3-6｜默认 VPC 的默认 NACL：关联 6 个子网；入站 #100 允许全部流量，* 拒绝其余（实拍）](screenshots/vpc-04-nacl.jpg){.shot}
+![图 3-6｜默认 VPC 的默认 NACL：关联 6 个子网；入站 #100 允许全部流量，* 拒绝其余（实拍）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A02-01/screenshots/vpc-04-nacl.jpg){.shot}
 
 ```{.console title="aws ec2 describe-network-acls（同一张 NACL，2026-11-17 实测）"}
 Egress  RuleNumber  Protocol  CidrBlock   RuleAction
@@ -230,7 +230,7 @@ TCP 连接由四元组标识。请求是 `10.20.1.15:49152 → 10.20.2.20:8080`�
 
 第四道门是较新的功能：**VPC Block Public Access（BPA）**是区域级、账户级的开关，开启后可以按“双向”或“仅入站”阻断经 Internet Gateway 和仅出口 Internet Gateway 的流量，只有加入例外列表的 VPC 或子网不受影响。它的优先级高于路由表和安全组——路由、公网 IP、SG 全部正确，流量照样被挡。
 
-![图 3-9｜VPC 设置中的 Block public access：本书账户为 Off，“Exclusions allowed”为 Allowed（us-east-1 实拍）](screenshots/vpc-06-bpa.jpg){.shot}
+![图 3-9｜VPC 设置中的 Block public access：本书账户为 Off，“Exclusions allowed”为 Allowed（us-east-1 实拍）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A02-01/screenshots/vpc-06-bpa.jpg){.shot}
 
 ```{.console title="aws ec2 describe-vpc-block-public-access-options（2026-11-17 实测）"}
 "State": "default-state",
@@ -388,7 +388,7 @@ Plan: 28 to add, 0 to change, 0 to destroy.
 
 pathcheck 是教学模型；生产中对应的工具是 **VPC Reachability Analyzer**。它是**静态配置分析**：不发送任何数据包，而是根据路由表、NACL、SG 等配置推导两个资源之间的路径，可达时给出逐跳组件，不可达时指出拦截的组件（例如“缺少某条 NACL 规则”）。每次分析单独计费。
 
-![图 3-10｜Reachability Analyzer 的“创建并分析路径”：源可以是实例、IGW、网卡、TGW、终端节点、对等连接等（页面提示每次分析收费；本书未运行分析）](screenshots/vpc-05-reachability.jpg){.shot}
+![图 3-10｜Reachability Analyzer 的“创建并分析路径”：源可以是实例、IGW、网卡、TGW、终端节点、对等连接等（页面提示每次分析收费；本书未运行分析）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A02-01/screenshots/vpc-05-reachability.jpg){.shot}
 
 另一类证据来自**VPC 流日志**：它记录网卡上被接受（ACCEPT）或拒绝（REJECT）的流。被 NACL 或 SG 丢弃的包会留下 REJECT 记录，配合四元组可以定位是哪个方向出了问题（第 9 讲会用 Logs Insights 查询流日志）。
 

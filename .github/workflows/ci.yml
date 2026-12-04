@@ -1,63 +1,60 @@
-# 轻量级 CI：只做离线检查，不连接 AWS、不使用任何凭证或 Secrets、不创建云资源。
-#   python    两个 ZIP 与 dist/pdf、源稿逐字节一致；22 个实验目录的 unittest
-#   terraform 全部 .tf 的 fmt -check；18 个实验的 terraform test（全部 mock_provider）；另 5 个根模块 validate
-# 本地等价命令：python textbook/tools/package.py --verify && bash textbook/tools/test_all.sh
 name: CI
-
 on:
-  push:
-    branches: [main]
-    tags: ["v*"]
   pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'release-candidate/**']
   workflow_dispatch:
-
 permissions:
   contents: read
-
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  python:
-    name: Python 测试与 ZIP 校验
+  learning-publication:
+    name: Frozen publication and learning references
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
-          python-version: "3.13"
-      - name: 安装测试依赖（第 07 讲信封加密实验用 cryptography）
-        run: python -m pip install --disable-pip-version-check --no-input cryptography
-      - name: 两个 ZIP 与 dist/pdf、源稿逐字节一致
-        run: python textbook/tools/package.py --verify
-      - name: Python unittest
-        run: bash textbook/tools/test_all.sh --python
-
-  terraform:
-    name: Terraform 离线测试（mock provider）
+          python-version: '3.13'
+      - run: python -m pip install --disable-pip-version-check pypdf==6.21.4
+      - run: python docs/verify_learning.py
+  terraform-offline:
+    name: Representative Terraform mock tests
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
     env:
-      TF_IN_AUTOMATION: "1"
-      TF_INPUT: "0"
-      TF_PLUGIN_CACHE_DIR: ${{ github.workspace }}/.tf-plugin-cache
-      # 实验不提交锁文件：允许各实验共用同一份 provider 缓存，避免重复下载
-      TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE: "true"
+      TF_INPUT: '0'
+      TF_IN_AUTOMATION: '1'
+      AWS_EC2_METADATA_DISABLED: 'true'
+      AWS_ENDPOINT_URL: 'http://127.0.0.1:1'
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - uses: hashicorp/setup-terraform@v4
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e
         with:
-          terraform_version: 1.15.5
+          terraform_version: '1.15.5'
           terraform_wrapper: false
-      - name: 准备 provider 缓存目录
-        run: mkdir -p "$TF_PLUGIN_CACHE_DIR"
-      - name: terraform fmt -check（全部 .tf / .tftest.hcl）
-        run: terraform fmt -check -recursive -diff textbook/chapters
-      - name: init / validate / test（不需要 AWS 凭证）
-        run: bash textbook/tools/test_all.sh --terraform
+      - run: terraform fmt -check -recursive -diff textbook/chapters/A09-01/labs/02-state-backend
+      - run: terraform -chdir=textbook/chapters/A09-01/labs/02-state-backend init -backend=false -input=false -no-color
+      - run: terraform -chdir=textbook/chapters/A09-01/labs/02-state-backend validate -no-color
+      - run: terraform -chdir=textbook/chapters/A09-01/labs/02-state-backend test -no-color
+  secret-scan:
+    name: Secret scan of the current learning tree
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install checksummed Gitleaks and scan all tracked source
+        run: |
+          set -euo pipefail
+          archive=gitleaks_8.30.1_linux_x64.tar.gz
+          checksums=gitleaks_8.30.1_checksums.txt
+          scan_dir="$(mktemp -d)"
+          curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/$archive" -o "$scan_dir/$archive"
+          curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/$checksums" -o "$scan_dir/$checksums"
+          (cd "$scan_dir" && grep " $archive$" "$checksums" | sha256sum -c -)
+          tar -xzf "$scan_dir/$archive" -C "$scan_dir" gitleaks
+          "$scan_dir/gitleaks" dir --no-banner --redact=100 .

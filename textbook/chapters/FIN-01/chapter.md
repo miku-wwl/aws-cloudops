@@ -186,7 +186,7 @@ failed queries: 0
 
 本书账户的“成本分摊标签”页正好是反例（图 19-4）：15 个标签键都出现过——包括 `Environment`、`Name` 以及 CloudFormation 自动添加的 `aws:cloudformation:*`——但**全部是 Inactive**，所以在 Cost Explorer 里无法按它们分组。页面上还能看到“Backfill tags”按钮：自 2024 年 3 月起，管理账户可以把激活状态回填到最多 12 个月前（每 24 小时可提交一次）。
 
-![图 19-4｜成本分摊标签：15 个标签键均为 Inactive；右上角可回填（2026-11-18 实拍）](screenshots/bill-01-cost-allocation-tags.jpg){.shot width=80%}
+![图 19-4｜成本分摊标签：15 个标签键均为 Inactive；右上角可回填（2026-11-18 实拍）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/FIN-01/screenshots/bill-01-cost-allocation-tags.jpg){.shot width=80%}
 
 | 标签键 | 示例值 | 作用与边界 |
 |---|---|---|
@@ -212,7 +212,7 @@ failed queries: 0
 
 控制台的“创建预算”页提供了模板，最省事的是“零花费预算”：花费一超过 0.01 美元就通知（图 19-6）。页面顶部还有一条 2026 年的变化：**2026-09-30 之后新添加的邮件收件人，必须先验证邮箱才能收到预算通知**——用 Terraform 批量配置预算时，别忘了这一步。
 
-![图 19-6｜预算模板：零花费、月度成本、Savings Plans 覆盖率、预留利用率；顶部提示新收件人需验证邮箱（2026-11-18 实拍，未创建）](screenshots/bill-02-budget-templates.jpg){.shot width=80%}
+![图 19-6｜预算模板：零花费、月度成本、Savings Plans 覆盖率、预留利用率；顶部提示新收件人需验证邮箱（2026-11-18 实拍，未创建）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/FIN-01/screenshots/bill-02-budget-templates.jpg){.shot width=80%}
 
 :::: {.lab title="实验 19-4｜把归属、保留期与预算写进代码"}
 ::: labmeta

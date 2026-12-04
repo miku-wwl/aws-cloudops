@@ -223,7 +223,7 @@ $ aws ec2 describe-transit-gateways --query 'length(TransitGateways)'       # VP
 
 在控制台创建 TGW 时，“默认路由表关联”和“默认路由表传播”默认勾选（图 17-5）：之后每个新附件都会自动关联并传播到同一张默认表——这正是 S9 的情形，任何多表隔离设计都会被它绕过。代码里要显式关闭：
 
-![图 17-5｜创建 TGW 的默认选项：默认路由表关联与传播均已勾选（2026-11-18 实拍，未创建）](screenshots/tgw-01-create-defaults.jpg){.shot width=72%}
+![图 17-5｜创建 TGW 的默认选项：默认路由表关联与传播均已勾选（2026-11-18 实拍，未创建）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A10-01/screenshots/tgw-01-create-defaults.jpg){.shot width=72%}
 
 ```{.hcl title="labs/02-terraform/main.tf（节选）"}
 resource "aws_ec2_transit_gateway" "hub" {

@@ -148,9 +148,9 @@ C10 不需要的账户定制失败了
 
 在本书的独立账户上打开 Control Tower 设置向导（只看、不提交）：第一步默认勾选自动纳管；第二步明确提示，向导会**新建一个组织，当前账户将成为它的管理账户，而且之后不能更换**——这正是官方建议用一个“干净”账户做管理账户的原因。
 
-![图 18-3｜Control Tower 设置向导第 1 步：主区域与“自动纳管（推荐）”；第 3 步“服务集成”为可选（2026-11-18 实拍，未提交）](screenshots/ct-01-setup-prefs.jpg){.shot width=86%}
+![图 18-3｜Control Tower 设置向导第 1 步：主区域与“自动纳管（推荐）”；第 3 步“服务集成”为可选（2026-11-18 实拍，未提交）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A10-02/screenshots/ct-01-setup-prefs.jpg){.shot width=86%}
 
-![图 18-4｜向导第 2 步：将新建组织，当前账户成为管理账户且不可更换；基础 OU 为 Security，推荐 OU 为 Sandbox（2026-11-18 实拍，未点击“Create Organization”）](screenshots/ct-02-create-org.jpg){.shot width=78%}
+![图 18-4｜向导第 2 步：将新建组织，当前账户成为管理账户且不可更换；基础 OU 为 Security，推荐 OU 为 Sandbox（2026-11-18 实拍，未点击“Create Organization”）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A10-02/screenshots/ct-02-create-org.jpg){.shot width=78%}
 
 ```{.console title="bash inventory.sh（只读盘点，本书实测输出，2026-11-18）"}
 == 组织

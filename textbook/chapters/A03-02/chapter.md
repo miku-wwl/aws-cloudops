@@ -89,7 +89,7 @@ CI 流水线通过 GitHub 的 OIDC 换到了 AWS 临时凭证，`aws sts get-cal
 
 ![图 7-2｜从 GitHub 令牌到读取秘密的完整时序：③④是联邦身份，⑤是秘密 API，⑥⑦是 KMS 解密](figures/oidc-seq.svg)
 
-![图 7-3｜控制台“添加身份提供商”：选择 OpenID Connect，提供商 URL 与受众如图（示例值，未提交）](screenshots/iam-01-oidc-provider.jpg){.shot}
+![图 7-3｜控制台“添加身份提供商”：选择 OpenID Connect，提供商 URL 与受众如图（示例值，未提交）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A03-02/screenshots/iam-01-oidc-provider.jpg){.shot}
 
 ## 令牌里有什么，信任策略比什么
 
@@ -177,11 +177,11 @@ P6 没有 sub 条件（会被 IAM 拒绝）  ——  IAM 提供商控制：拒�
 
 它允许“本账户的任何主体、但只能经由 Secrets Manager”使用这把密钥——所以使用 AWS 托管密钥时，有 `GetSecretValue` 权限就够了，不必单独授予 `kms:Decrypt`。代价是：这个策略不能修改，**不能跨账户**使用，也无法按秘密细分谁能解密。
 
-![图 7-6｜KMS 控制台中的 aws/secretsmanager：页面明确提示 AWS 托管密钥由服务创建，不能修改其属性、轮换、密钥策略或计划删除（实拍）](screenshots/kms-01-aws-managed-key.jpg){.shot}
+![图 7-6｜KMS 控制台中的 aws/secretsmanager：页面明确提示 AWS 托管密钥由服务创建，不能修改其属性、轮换、密钥策略或计划删除（实拍）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A03-02/screenshots/kms-01-aws-managed-key.jpg){.shot}
 
 客户托管密钥则把控制权交给你：密钥策略可以只允许特定角色、限定 `kms:ViaService` 与加密上下文，可以跨账户共享，可以单独审计。情境中的秘密用的正是客户托管密钥，而它的密钥策略只做了“允许本账户 IAM 策略”这一件事——于是角色必须在 IAM 策略里**显式**拿到 `kms:Decrypt`。
 
-![图 7-7｜存储新秘密时选择加密密钥：默认是 aws/secretsmanager，也可以选择客户托管密钥；页面还新增了“Managed external secret”类型（实拍，未提交）](screenshots/sm-01-new-secret-key.jpg){.shot}
+![图 7-7｜存储新秘密时选择加密密钥：默认是 aws/secretsmanager，也可以选择客户托管密钥；页面还新增了“Managed external secret”类型（实拍，未提交）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A03-02/screenshots/sm-01-new-secret-key.jpg){.shot}
 
 :::: {.lab title="实验 7-2｜在本地复现信封加密（零费用）"}
 ::: labmeta

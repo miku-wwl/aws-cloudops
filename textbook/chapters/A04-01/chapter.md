@@ -81,7 +81,7 @@ checkout 服务每分钟 100 个请求，其中有两分钟各出现 2 个 5xx�
 
 本书账户里有一个现成的例子：命名空间 `AWS/Usage` 下，同一个指标名 `ResourceCount` 存在 19 条不同的时间序列，彼此只靠维度值区分——有的统计某个 IAM 角色的信任策略长度，有的统计某个安全组的规则数。
 
-![图 8-2｜控制台按维度集合 Class, Resource, ResourceId, Service, Type 浏览 AWS/Usage：19 条序列的指标名都是 ResourceCount（实拍，部分资源名已脱敏）](screenshots/cw-01-dimension-series.png){.shot}
+![图 8-2｜控制台按维度集合 Class, Resource, ResourceId, Service, Type 浏览 AWS/Usage：19 条序列的指标名都是 ResourceCount（实拍，部分资源名已脱敏）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A04-01/screenshots/cw-01-dimension-series.png){.shot}
 
 ```{.console title="aws cloudwatch list-metrics --namespace AWS/Usage（2026-11-17 实测，节选；list-metrics 免费）"}
 ResourceCount  Type=Resource | ResourceId=lab-rds-probe | Resource=TrustPolicyLengthPerRole | Service=IAM | Class=None
@@ -123,9 +123,9 @@ ALARM ⟺ 最近 N 个 Period 中，越界的数据点数 ≥ M [N = EvaluationP
 
 控制台的创建告警向导把这些参数分散在几个区域。注意 2026 年的新变化：数据源可以是指标、日志查询或其他告警（复合），指标类型可以选经典 CloudWatch 指标或 PromQL 查询；在“其他配置”里新增了**评估窗口**——默认是随时间滑动的窗口，也可以选择按整点、整天、整周对齐的“挂钟窗口”（适合“每天必须有一次备份”这类按日历判断的告警，但会在整个周期结束后才反映数据，不适合驱动自动扩缩容）。
 
-![图 8-4｜创建告警第 1 步：数据源（Metrics / Logs / Alarms）与类型（Classic / PromQL）（实拍，未创建）](screenshots/cw-02-alarm-source.jpg){.shot}
+![图 8-4｜创建告警第 1 步：数据源（Metrics / Logs / Alarms）与类型（Classic / PromQL）（实拍，未创建）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A04-01/screenshots/cw-02-alarm-source.jpg){.shot}
 
-![图 8-5｜“其他配置”：Datapoints to alarm（M out of N）、Missing data treatment（默认 missing）、Evaluation window（默认滑动窗口）（实拍，未创建）](screenshots/cw-03-alarm-conditions.jpg){.shot}
+![图 8-5｜“其他配置”：Datapoints to alarm（M out of N）、Missing data treatment（默认 missing）、Evaluation window（默认滑动窗口）（实拍，未创建）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A04-01/screenshots/cw-03-alarm-conditions.jpg){.shot}
 
 :::: {.example title="例题 8-1｜四组序列，哪组会告警？"}
 错误告警：Sum(Errors) ≥ 1，N=3，M=2，数据完整无缺失。最近三分钟分别为：(a) 0, 0, 2；(b) 0, 2, 2；(c) 2, 0, 2；(d) 0, 0, 0。

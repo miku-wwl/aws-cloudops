@@ -102,7 +102,7 @@ AWS Well-Architected Framework 用六个支柱组织评审问题：卓越运营�
 
 Well-Architected Tool 是控制台里的免费服务。一次评审的流程是：**定义负载**（名称、负责人、环境、区域）→ **选择镜头（lens）**（默认是 AWS Well-Architected Framework，本书实验账户中其版本为 2025-02-25；还有 Serverless、Generative AI 等专用镜头）→ **逐题回答** → 工具标出**高风险（HRI）与中风险（MRI）**问题 → 生成**改进计划** → 用**里程碑**保存某一时刻的快照，便于对比。
 
-![图 2-1｜Well-Architected Tool 的“定义负载”向导第 1 步：负载名称、描述、评审负责人、环境与区域（示例值，未提交）](screenshots/wa-01-define-workload.jpg){.shot}
+![图 2-1｜Well-Architected Tool 的“定义负载”向导第 1 步：负载名称、描述、评审负责人、环境与区域（示例值，未提交）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A01-01/screenshots/wa-01-define-workload.jpg){.shot}
 
 ::: tip
 评审的价值在于“让风险被说出来并有人负责”。把 SLO 写进负载描述（如图 2-1），后面每一道可靠性问题都可以拿它当标尺：这个设计能否守住 99.9%？证据在哪？
@@ -242,7 +242,7 @@ SLO 99.900%，区间 30 天（多窗口、多燃烧率）
 
 在 CloudWatch 中，这套逻辑可以用**指标数学告警 + 复合告警**实现（实验 2-2）；也可以使用 CloudWatch Application Signals 的托管 SLO 功能：它支持请求型与时间型 SLO、日历或滚动区间，可以直接以任意 CloudWatch 指标或指标表达式作为 SLI，并能按燃烧率创建告警。
 
-![图 2-5｜CloudWatch 的“服务水平目标（SLO）”页面：按 Breached / Warning / Ok / No Data 汇总所有 SLO 的状态（本书账户尚未创建 SLO）](screenshots/cw-01-slo-overview.jpg){.shot}
+![图 2-5｜CloudWatch 的“服务水平目标（SLO）”页面：按 Breached / Warning / Ok / No Data 汇总所有 SLO 的状态（本书账户尚未创建 SLO）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A01-01/screenshots/cw-01-slo-overview.jpg){.shot}
 
 ::: {.opener}
 [四 · 故障域]{.kicker}
@@ -392,7 +392,7 @@ Plan: 10 to add, 0 to change, 0 to destroy.
 阈值用 `tonumber(format("%.6f", …))` 保留 6 位小数。原因是 Terraform 用高精度数值计算 14.4 × (1 − 0.999)，plan 中会显示成 0.01439999…896 这样的长串；数值本身没错，但不利于评审。
 :::
 
-![图 2-7｜Lambda 控制台的创建页（2026 年起称为 Event Function）：运行时选择 Python 3.14，与实验 2-2 中 `runtime = "python3.14"` 对应（示例值，未提交）](screenshots/lambda-01-create.jpg){.shot}
+![图 2-7｜Lambda 控制台的创建页（2026 年起称为 Event Function）：运行时选择 Python 3.14，与实验 2-2 中 `runtime = "python3.14"` 对应（示例值，未提交）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A01-01/screenshots/lambda-01-create.jpg){.shot}
 
 :::: {.lab title="实验 2-3｜注入故障：正常 → 失败 → 恢复"}
 ::: labmeta
@@ -470,7 +470,7 @@ V1.0 中上面第 3、4 步只是“应当观察到什么”的预期。V1.1 已
 
 修改环境变量来制造故障，需要一次部署，也无法精确控制“影响多少比例的请求、持续多久”。AWS Fault Injection Service（FIS）为 Lambda 提供了三种故障动作：
 
-![图 2-8｜FIS 实验模板中可选的 Lambda 故障动作：增加启动延迟、返回调用错误、覆盖 HTTP 集成响应](screenshots/fis-01-lambda-actions.png){.shot width=60%}
+![图 2-8｜FIS 实验模板中可选的 Lambda 故障动作：增加启动延迟、返回调用错误、覆盖 HTTP 集成响应](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A01-01/screenshots/fis-01-lambda-actions.png){.shot width=60%}
 
 | 动作 | 作用 | 关键参数 |
 |---|---|---|

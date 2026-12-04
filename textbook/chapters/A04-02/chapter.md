@@ -150,7 +150,7 @@ stats count(*) as requests,
 
 2026 年的 Logs Insights QL 已经内置 `if()` 与 `case()`，聚合函数的结果也可以继续做算术；一条查询最多 10 个 `stats`，后一个 `stats` 只能引用前一个的输出列，`sort` 和 `limit` 必须写在最后一个 `stats` 之后。扫描费用按**扫描量**计（us-east-1 为 0.005 美元/GB），所以缩小时间范围、少选日志组、对常用过滤字段建**字段索引**，都会直接降低成本。
 
-![图 9-3｜控制台中的同一条 Q3（Logs Insights QL）。“Schedules and alarms”菜单里的 Scheduled query 与 Log alarm，正是下一节的桥 ② 和桥 ③（2026-11-18 实拍，未运行查询）](screenshots/cw-01-insights-query.jpg){.shot width=60%}
+![图 9-3｜控制台中的同一条 Q3（Logs Insights QL）。“Schedules and alarms”菜单里的 Scheduled query 与 Log alarm，正是下一节的桥 ② 和桥 ③（2026-11-18 实拍，未运行查询）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A04-02/screenshots/cw-01-insights-query.jpg){.shot width=60%}
 
 :::: {.lab title="实验 9-1｜本地 Logs Insights 引擎：用同一份查询文件算出教材中的数字"}
 ::: labmeta
@@ -208,7 +208,7 @@ stats count(*) as requests,
 
 桥 ③ 在控制台里就是“创建告警 → 数据源 Logs”：一条带 `SOURCE` 与时间窗的查询，加一个聚合表达式，再加阈值与 M/N——与指标告警共用同一套状态与动作。
 
-![图 9-5｜创建日志告警（桥 ③）：查询 `filter status >= 500`、聚合 `COUNT(*)`、阈值“大于 5”、M/N = 1/1（示例值，未提交；2026-11-18 实拍）](screenshots/cw-02-log-alarm.jpg){.shot width=80%}
+![图 9-5｜创建日志告警（桥 ③）：查询 `filter status >= 500`、聚合 `COUNT(*)`、阈值“大于 5”、M/N = 1/1（示例值，未提交；2026-11-18 实拍）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A04-02/screenshots/cw-02-log-alarm.jpg){.shot width=80%}
 
 :::: {.example title="例题 9-2｜给三个需求各选一座桥"}
 三个需求：(a) 任何一分钟出现 5xx 就进值班队列；(b) 每天 9:00 把前一天各版本的错误率汇总存档；(c) 发布系统判定金丝雀异常后，立即通知值班并附上版本号与错误率。
@@ -279,7 +279,7 @@ C20  False  AWS=False  ✓  规则写在 detail 外层：severity 不在顶层
 
 控制台的 EventBridge Sandbox 调用的也是同一个计算接口：贴入本章的样例事件与规则模式，点 Test pattern 即可得到同样的判定（图 9-7），不创建规则、不发送事件。
 
-![图 9-7｜EventBridge Sandbox：本章规则模式对本章样例事件的判定为 “Sample event matched the event pattern”，与实验 9-2 的 C01 一致（2026-11-18 实拍）](screenshots/eb-01-sandbox-match.jpg){.shot width=66%}
+![图 9-7｜EventBridge Sandbox：本章规则模式对本章样例事件的判定为 “Sample event matched the event pattern”，与实验 9-2 的 C01 一致（2026-11-18 实拍）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A04-02/screenshots/eb-01-sandbox-match.jpg){.shot width=66%}
 
 ::: {.opener}
 [五 · 投递]{.kicker}
@@ -314,7 +314,7 @@ C20  False  AWS=False  ✓  规则写在 detail 外层：severity 不在顶层
 **2026 年的新选择：Custom Event Bus。** EventBridge 现在有两种自定义总线：本章使用的 **Custom Event Bus - Classic**（规则 + 最多 5 个目标，默认总线也属于这一类），以及新的 **Custom Event Bus**（CLI 为 `aws eventsv2`）：总线自带 1–365 天保留、订阅者（subscriber）一对一投递、按事件组 FIFO、5 分钟内去重、可从过去的位置重放，计费改为按 GB（us-east-1 摄取 0.18 美元/GB 起、保留 0.08 美元/GB·月）。两点迁移陷阱：订阅者的默认重试只有 **300 秒 / 5 次**（Classic 是 24 小时 / 185 次）；过滤语法沿用事件模式但**不支持通配符**。截至 AWS Provider 6.73.0 还没有对应的 Terraform 资源（CloudFormation 为 `AWS::EventsV2::*`），所以本章实验仍用 Classic 总线。
 :::
 
-![图 9-9｜EventBridge 控制台的事件总线页：原有自定义总线已改称 Classic，规则、存档与重放都移到所属总线之下；新的 Custom 总线用订阅连接事件源与订阅者（本书账户 0 条总线，2026-11-18 实拍）](screenshots/eb-02-event-buses.jpg){.shot}
+![图 9-9｜EventBridge 控制台的事件总线页：原有自定义总线已改称 Classic，规则、存档与重放都移到所属总线之下；新的 Custom 总线用订阅连接事件源与订阅者（本书账户 0 条总线，2026-11-18 实拍）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A04-02/screenshots/eb-02-event-buses.jpg){.shot}
 
 ::: {.opener}
 [六 · 实操]{.kicker}

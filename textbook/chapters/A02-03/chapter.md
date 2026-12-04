@@ -108,7 +108,7 @@ VPC 内的实例默认把 DNS 查询发给 **Route 53 Resolver**，地址是 VPC
 
 接口终端节点的**私有 DNS 要求这两个属性同时为 true**——这是最常被遗漏的前提。本书账户的默认 VPC 两者都已开启：
 
-![图 5-2｜默认 VPC 的详情：DNS hostnames 与 DNS resolution 均为 Enabled（us-east-1 实拍，同第 03 讲）](screenshots/ep-03-vpc-dns.jpg){.shot}
+![图 5-2｜默认 VPC 的详情：DNS hostnames 与 DNS resolution 均为 Enabled（us-east-1 实拍，同第 03 讲）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A02-03/screenshots/ep-03-vpc-dns.jpg){.shot}
 
 ```{.console title="aws ec2 describe-vpc-attribute（默认 VPC，2026-11-17 实测）"}
 ENABLEDNSSUPPORT    True
@@ -160,9 +160,9 @@ ENABLEDNSHOSTNAMES  True
 
 S3 同时提供两种终端节点：同一个服务名 `com.amazonaws.us-east-1.s3`，在控制台里出现两次（图 5-6）。VPC 内的访问优先用免费的网关终端节点；需要从本地数据中心、经 VPN 或 Direct Connect 私网访问 S3 时，才使用 S3 接口终端节点。
 
-![图 5-5｜创建终端节点时选择类别：AWS 服务、PrivateLink 合作伙伴服务、EC2 Instance Connect Endpoint、资源（Resources）、服务网络（VPC Lattice）等；页面还提供跨区域终端节点选项（实拍，未创建）](screenshots/ep-01-create-types.jpg){.shot}
+![图 5-5｜创建终端节点时选择类别：AWS 服务、PrivateLink 合作伙伴服务、EC2 Instance Connect Endpoint、资源（Resources）、服务网络（VPC Lattice）等；页面还提供跨区域终端节点选项（实拍，未创建）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A02-03/screenshots/ep-01-create-types.jpg){.shot}
 
-![图 5-6｜按 us-east-1.s3 筛选服务：S3 同时有 Gateway 与 Interface 两种类型，另有 S3 Express（Gateway）、S3 Tables、S3 Vectors 等（实拍）](screenshots/ep-02-s3-services.png){.shot}
+![图 5-6｜按 us-east-1.s3 筛选服务：S3 同时有 Gateway 与 Interface 两种类型，另有 S3 Express（Gateway）、S3 Tables、S3 Vectors 等（实拍）](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/chapters/A02-03/screenshots/ep-02-s3-services.png){.shot}
 
 ```{.console title="aws ec2 describe-vpc-endpoint-services（us-east-1，2026-11-17 实测）"}
 641                                                         ← 可用的终端节点服务总数
