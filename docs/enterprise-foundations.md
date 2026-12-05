@@ -1,6 +1,6 @@
 # AWS CloudOps V2 — Enterprise Cloud Foundations
 
-V2 是原 19 讲之外的一套独立补充教材。按照新西兰大型企业常见的 AWS 平台职责组织。参考案例为假设设计，原 V1.1 历史实验保持 `PAUSED`。
+第二卷是对原 19 讲的补充，共 4 讲、55 页和 24 张 SVG，按新西兰大型企业常见的 AWS 平台职责组织。 [23 讲总目录](../README.md)
 
 ## 阅读顺序
 
@@ -11,7 +11,7 @@ V2 是原 19 讲之外的一套独立补充教材。按照新西兰大型企业�
 | 22 | 按组织与资源边界设计区域恢复、数据流及审核证据 | [A11-03](../textbook/chapters/A11-03/chapter.md) | [银行云基础平台](../textbook/dist/pdf/A11-03_Banking_Cloud_Foundations.pdf) |
 | 23 | 约束账户交付、计划审批、失败恢复和平台 SLO | [A11-04](../textbook/chapters/A11-04/chapter.md) | [平台自助交付与运营](../textbook/dist/pdf/A11-04_Platform_Self_Service_and_Operational_Excellence.pdf) |
 
-[下载合并版 Handbook](../textbook/dist/AWS-CloudOps-V2-Enterprise-Cloud-Foundations-Handbook.pdf) · [学习资产校验清单](learning-assets.json) · [历史工程恢复](HISTORICAL_ARCHIVE.md)
+[下载 v2.0.0 合并教材](https://github.com/miku-wwl/aws-cloudops/releases/download/v2.0.0/AWS-CloudOps-V2-Enterprise-Cloud-Foundations-Handbook.pdf) · [学习资产校验清单](learning-assets.json) · [历史工程恢复](HISTORICAL_ARCHIVE.md)
 
 ## 从原有能力到企业场景
 
@@ -27,3 +27,5 @@ V2 是原 19 讲之外的一套独立补充教材。按照新西兰大型企业�
 在相应章节目录运行 `python -B -m unittest discover -s . -v`。第 21 讲还包含只使用 `mock_provider` 的 Terraform 测试。先在隔离目录执行 `terraform -chdir=terraform init -backend=false`，再执行 `validate` 和 `test`。Terraform 配置用于教学，真实资源使用应走单独授权及成本评审。
 
 面试可用四张机制图和各讲的失败案例说明设计、诊断与取舍。可描述已运行的 Python、Terraform mock、CI 及脱敏查询范围。真实跨云线路、企业人群授权、组织级多账户治理和专项生产演练，需要在获准的实际环境中再积累经验。招聘动机来自 [ASB Careers 职位 TA0125713](https://careers.asbgroup.co.nz/jobdetails/ajid/yAocx/AWS-Platform-Engineering-Opportunities-Lead-Senior-Platform-Engineers,TA0125713.html)。
+
+V2 的真实 AWS 验证限于只读查询，企业 SSO、真实跨云线路与生产灾备尚未现场验证。V1.1 历史实验仍为 `PAUSED`，V2 账单状态仍为 `BILLING_PENDING`。

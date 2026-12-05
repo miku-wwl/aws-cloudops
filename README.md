@@ -1,22 +1,12 @@
-# AWS CloudOps 工程教材
+# AWS CloudOps 学习基线
 
-AWS CloudOps 的 19 讲以云运维故障为线索，结合机制图、配置和诊断演算。先阅读对应章节与正式 PDF，再用隔离环境中的代表性配置检查假设。
+从云运维故障出发学习 AWS。第一卷介绍服务机制、配置和取证，第二卷补充企业身份、混合网络、银行云基础架构及平台交付。每讲可单独阅读正式 PDF 或可编辑源稿与 SVG。
 
-## 学习入口
+## Volume 1 — AWS CloudOps Engineering
 
-- [PDF 合集](<textbook/dist/AWS-CloudOps-19讲-PDF合集-2026-11.zip>)与[各讲 PDF](textbook/dist/pdf/)。
-- [可编辑章节与图稿说明](textbook/README.md)。
-- [归档 Release、恢复命令及历史离线验证](docs/HISTORICAL_ARCHIVE.md)。
+第 1–19 讲，共 **243 页、81 张 SVG、19 份单讲 PDF**。合集来自已校验的固定历史提交，收录第 02 讲的 V1.1 更新。 [下载 243 页合集](https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/dist/AWS-CloudOps-19%E8%AE%B2-PDF%E5%90%88%E9%9B%86-2026-11.zip)
 
-[V1.0.0 正式 Release](https://github.com/miku-wwl/aws-cloudops/releases/tag/v1.0.0) 对应 242 页。上面的现行合集为 243 页，收录第 02 讲的 V1.1 更新。
-
-## V2 企业云基础平台补充教材
-
-新增第 20–23 讲，覆盖企业身份治理、混合云网络、银行多账户与多区域设计、平台自助交付。第 1–19 讲与正式 PDF 保持原冻结版。
-
-[四讲与实验入口](docs/enterprise-foundations.md) · [下载 V2 合并教材](textbook/dist/AWS-CloudOps-V2-Enterprise-Cloud-Foundations-Handbook.pdf)
-
-## 19 讲目录
+较早的 V1.0.0 正式发布对应 242 页，可用于查看历史版本。 [V1.0.0](https://github.com/miku-wwl/aws-cloudops/releases/tag/v1.0.0)
 
 | 讲 | 编号 | 标题 | 页数 | PDF |
 |---|---|---|---|---|
@@ -40,12 +30,21 @@ AWS CloudOps 的 19 讲以云运维故障为线索，结合机制图、配置和
 | 18 | A10-02 | Control Tower、AFT 与 LZA：账户已经创建，为什么还不能交付？ | 11 | [PDF](<textbook/dist/pdf/A10-02_Control_Tower_AFT_与_LZA.pdf>) |
 | 19 | FIN-01 | FinOps 与成本回收：Destroy 完成，为什么账单还在增加？ | 10 | [PDF](<textbook/dist/pdf/FIN-01_FinOps_成本回收.pdf>) |
 
-## 当前离线验证
+## Volume 2 — Enterprise Cloud Foundations
 
-[Terraform 示例](<textbook/chapters/A09-01/labs/02-state-backend/>)保留原始 mock 测试。CI 还核对正式 PDF、合集、课程引用与远端归档标签，并扫描凭据。
+第 20–23 讲是企业云基础平台补充教材，共 **55 页、24 张 SVG、4 份单讲 PDF**。合并教材以正式 `v2.0.0` 发布附件为准。 [下载 V2 合并教材](https://github.com/miku-wwl/aws-cloudops/releases/download/v2.0.0/AWS-CloudOps-V2-Enterprise-Cloud-Foundations-Handbook.pdf)
 
-## 状态与许可
+| 讲 | 编号 | 标题 | 页数 | PDF |
+|---|---|---|---|---|
+| 20 | A11-01 | 企业身份与访问治理 | 15 | [PDF](textbook/dist/pdf/A11-01_Enterprise_Identity_and_Access_Governance.pdf) |
+| 21 | A11-02 | 企业混合云与多云网络 | 14 | [PDF](textbook/dist/pdf/A11-02_Enterprise_Hybrid_and_Multi_Cloud_Networking.pdf) |
+| 22 | A11-03 | 银行多账户与多区域基础平台 | 13 | [PDF](textbook/dist/pdf/A11-03_Banking_Cloud_Foundations.pdf) |
+| 23 | A11-04 | 平台自助交付与运营卓越 | 13 | [PDF](textbook/dist/pdf/A11-04_Platform_Self_Service_and_Operational_Excellence.pdf) |
 
-V1.1 为 **PAUSED**。第 02 讲留有已完成的真实 AWS 故障注入、恢复和清理证据。第 03 讲的 V1.1 现场实验已取消。
+## Complete Learning Baseline
+
+现行 `main` 保留 **23 讲、298 页、105 张 SVG、20 项 Python 测试和 4 项 Terraform Mock 测试**。CI 核对单讲与两卷完整下载、章节链接、实验和依赖，并执行凭据扫描。更早的工程证据、实验目录及出版工具可从固定归档恢复。 [源稿导航](textbook/README.md) · [V2 阅读与实验](docs/enterprise-foundations.md) · [历史工程归档](docs/HISTORICAL_ARCHIVE.md) · [出版校验清单](docs/learning-assets.json)
+
+V1.1 历史现场实验保持 `PAUSED`。V2 的真实 AWS 验证限于只读查询，企业 SSO、真实跨云线路与生产灾备尚未现场验证。V2 账单状态仍为 `BILLING_PENDING`。
 
 教材与示例采用 [Apache 2.0](LICENSE)。

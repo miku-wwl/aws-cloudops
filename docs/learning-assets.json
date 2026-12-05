@@ -131,8 +131,36 @@
     }
   ],
   "pdfZip": {
-    "path": "textbook/dist/AWS-CloudOps-19讲-PDF合集-2026-11.zip",
-    "sha256": "38760a5fc767ce0ca1bbcabc616d92803db9499cd03e89bf7f98cb85da2f3ec9"
+    "filename": "AWS-CloudOps-19讲-PDF合集-2026-11.zip",
+    "storage": "github_commit",
+    "sourcePath": "textbook/dist/AWS-CloudOps-19讲-PDF合集-2026-11.zip",
+    "sourceCommit": "cdcf7377436a5fe06cf89d809887447ac5344665",
+    "url": "https://raw.githubusercontent.com/miku-wwl/aws-cloudops/cdcf7377436a5fe06cf89d809887447ac5344665/textbook/dist/AWS-CloudOps-19%E8%AE%B2-PDF%E5%90%88%E9%9B%86-2026-11.zip",
+    "gitBlob": "88fff7e17517e83d9fd2792391e8fedfb97a0ae8",
+    "bytes": 36273478,
+    "pages": 243,
+    "sha256": "38760a5fc767ce0ca1bbcabc616d92803db9499cd03e89bf7f98cb85da2f3ec9",
+    "members": [
+      "AWS-CloudOps-PDF/A00-01_Landing_Zone_与_Control_Tower_4.0.pdf",
+      "AWS-CloudOps-PDF/A01-01_Well-Architected_与可靠性.pdf",
+      "AWS-CloudOps-PDF/A02-01_VPC_路由与_NACL.pdf",
+      "AWS-CloudOps-PDF/A02-02_Security_Group_安全组.pdf",
+      "AWS-CloudOps-PDF/A02-03_DNS_与_VPC_终端节点.pdf",
+      "AWS-CloudOps-PDF/A03-01_IAM_评估与_STS.pdf",
+      "AWS-CloudOps-PDF/A03-02_联邦身份_KMS_与_Secrets.pdf",
+      "AWS-CloudOps-PDF/A04-01_CloudWatch_指标与告警.pdf",
+      "AWS-CloudOps-PDF/A04-02_Logs_Insights_与_EventBridge.pdf",
+      "AWS-CloudOps-PDF/A05-01_Systems_Manager_无SSH运维.pdf",
+      "AWS-CloudOps-PDF/A06-01_CloudTrail_与_Config.pdf",
+      "AWS-CloudOps-PDF/A06-02_安全检测与数据保护.pdf",
+      "AWS-CloudOps-PDF/A07-01_备份恢复与灾备.pdf",
+      "AWS-CloudOps-PDF/A08-01_事故响应与根因分析.pdf",
+      "AWS-CloudOps-PDF/A09-01_Terraform_计划_状态_模块.pdf",
+      "AWS-CloudOps-PDF/A09-02_远程状态_OIDC_与漂移.pdf",
+      "AWS-CloudOps-PDF/A10-01_TGW_VPN_与企业DNS.pdf",
+      "AWS-CloudOps-PDF/A10-02_Control_Tower_AFT_与_LZA.pdf",
+      "AWS-CloudOps-PDF/FIN-01_FinOps_成本回收.pdf"
+    ]
   },
   "v2": {
     "sourceCheckedOn": "2026-12-05",
@@ -417,7 +445,12 @@
       }
     ],
     "handbook": {
-      "path": "textbook/dist/AWS-CloudOps-V2-Enterprise-Cloud-Foundations-Handbook.pdf",
+      "filename": "AWS-CloudOps-V2-Enterprise-Cloud-Foundations-Handbook.pdf",
+      "storage": "github_release",
+      "sourceCommit": "7acfb5e193cd3bf08ee37bf8eaa4aacf6e71b26e",
+      "releaseTag": "v2.0.0",
+      "url": "https://github.com/miku-wwl/aws-cloudops/releases/download/v2.0.0/AWS-CloudOps-V2-Enterprise-Cloud-Foundations-Handbook.pdf",
+      "bytes": 14984170,
       "pages": 55,
       "sha256": "c9212da6720e9c42d5a9e9b7fb688ec678e5cf406418e07fcfb08934027230d7"
     }

@@ -9,15 +9,14 @@ from xml.etree import ElementTree
 
 from pypdf import PdfReader
 
-from verify_learning import check_links, file_hash
+from verify_learning import check_links, download_publication, file_hash, verify_remote_tag
 
 
 SVG = '{http://www.w3.org/2000/svg}'
 URL = re.compile(r'\]\((https://[^\s)]+)\)')
 
 
-def load_pdf(root, item):
-    path = root / item['path']
+def load_pdf(path, item):
     if file_hash(path) != item['sha256']:
         raise ValueError(f'PDF digest mismatch: {path}')
     reader = PdfReader(path, strict=True)
@@ -73,11 +72,17 @@ def main():
         for experiment in chapter['experiments']:
             if file_hash(root/experiment['path']) != experiment['sha256']:
                 raise ValueError(f'Experiment changed: {experiment["path"]}')
-        pdf_text.extend(load_pdf(root,chapter['pdf']))
-    if len(supplement['chapters']) != 4 or not 50 <= len(pdf_text) <= 75:
+        pdf_text.extend(load_pdf(root/chapter['pdf']['path'],chapter['pdf']))
+    if len(supplement['chapters']) != 4 or len(pdf_text) != 55:
         raise ValueError('Unexpected supplement extent')
-    if load_pdf(root,supplement['handbook']) != pdf_text:
-        raise ValueError('Combined handbook differs from independent lectures')
+    handbook = supplement['handbook']
+    if handbook['storage'] != 'github_release' or handbook['pages'] != len(pdf_text):
+        raise ValueError('Unexpected handbook storage or page count')
+    verify_remote_tag(root,handbook['releaseTag'],handbook['sourceCommit'])
+    with download_publication(handbook) as path:
+        if load_pdf(path,handbook) != pdf_text:
+            raise ValueError('Combined handbook differs from independent lectures')
+    print(f'Release handbook: {len(pdf_text)} pages, bookmarks and every page match verified')
     check_links(root,local_targets)
     print(f'V2: 4 chapters, {len(pdf_text)} pages, {figures} SVGs, {len(set(lookups))} exact HTTPS references')
 
