@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 470" role="img" aria-labelledby="main-title description">
+<title id="main-title">LedgerCore / RiskCase 放置与权限</title>
+<desc id="description">AWS CloudOps V2 原理示意图，节点文字和箭头标出作用域或者时间顺序。</desc>
+<g font-family="Noto Sans SC, Microsoft YaHei, sans-serif">
+<rect x="1.00" y="1" width="968.00" height="468" rx="16" fill="#f6f9fb" stroke="#bfd0dc" stroke-width="1.6"/>
+<text x="24.00" y="38.00" text-anchor="start" fill="#18354a" font-size="24" font-weight="720">LedgerCore / RiskCase 放置与权限</text>
+<rect x="24.00" y="58" width="298.33" height="286" rx="11" fill="white" stroke="#18354a" stroke-width="1.6"/>
+<text x="173.17" y="90.00" text-anchor="middle" fill="#18354a" font-size="22" font-weight="720">LedgerCore 生产账户</text>
+<rect x="36.00" y="108" width="274.33" height="65" rx="11" fill="#eaf1f6" stroke="#18354a" stroke-width="1.6"/><text x="173.17" y="137.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">账务服务</text><text x="173.17" y="159.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">独立写入身份</text>
+<rect x="36.00" y="190" width="274.33" height="65" rx="11" fill="#eaf1f6" stroke="#18354a" stroke-width="1.6"/><text x="173.17" y="219.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">账本数据库</text><text x="173.17" y="241.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">KMS 与对账</text>
+<rect x="36.00" y="272" width="274.33" height="65" rx="11" fill="#eaf1f6" stroke="#18354a" stroke-width="1.6"/><text x="173.17" y="301.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">备份恢复</text><text x="173.17" y="323.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">候选记录时间</text>
+<rect x="332.33" y="58" width="298.33" height="286" rx="11" fill="white" stroke="#167e89" stroke-width="1.6"/>
+<text x="481.50" y="90.00" text-anchor="middle" fill="#167e89" font-size="22" font-weight="720">共享和审批</text>
+<rect x="344.33" y="108" width="274.33" height="65" rx="11" fill="#e8f5f4" stroke="#167e89" stroke-width="1.6"/><text x="481.50" y="137.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">Network &amp; DNS</text><text x="481.50" y="159.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">批准的路由</text>
+<rect x="344.33" y="190" width="274.33" height="65" rx="11" fill="#e8f5f4" stroke="#167e89" stroke-width="1.6"/><text x="481.50" y="219.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">事件合同</text><text x="481.50" y="241.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">最少字段、幂等</text>
+<rect x="344.33" y="272" width="274.33" height="65" rx="11" fill="#e8f5f4" stroke="#167e89" stroke-width="1.6"/><text x="481.50" y="301.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">日志与证据</text><text x="481.50" y="323.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">归档、安全、备份</text>
+<rect x="640.67" y="58" width="298.33" height="286" rx="11" fill="white" stroke="#b26925" stroke-width="1.6"/>
+<text x="789.83" y="90.00" text-anchor="middle" fill="#b26925" font-size="22" font-weight="720">RiskCase 生产账户</text>
+<rect x="652.67" y="108" width="274.33" height="65" rx="11" fill="#fff2e2" stroke="#b26925" stroke-width="1.6"/><text x="789.83" y="137.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">风险案件服务</text><text x="789.83" y="159.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">独立写入身份</text>
+<rect x="652.67" y="190" width="274.33" height="65" rx="11" fill="#fff2e2" stroke="#b26925" stroke-width="1.6"/><text x="789.83" y="219.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">案件数据库</text><text x="789.83" y="241.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">权限与审计</text>
+<rect x="652.67" y="272" width="274.33" height="65" rx="11" fill="#fff2e2" stroke="#b26925" stroke-width="1.6"/><text x="789.83" y="301.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">恢复顺序</text><text x="789.83" y="323.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">核对账务，再补事件</text>
+<path d="M 173.17,379 H 473.50" fill="none" stroke="#167e89" stroke-width="2"/><path d="M 481.50,379 l -11,-5 v 10 Z" fill="#167e89"/>
+<text x="327.33" y="371.00" text-anchor="middle" fill="#18354a" font-size="18" font-weight="550">发布账务事件</text>
+<path d="M 481.50,421 H 781.83" fill="none" stroke="#167e89" stroke-width="2"/><path d="M 789.83,421 l -11,-5 v 10 Z" fill="#167e89"/>
+<text x="635.67" y="413.00" text-anchor="middle" fill="#18354a" font-size="18" font-weight="550">风险按幂等键消费</text>
+<text x="24.00" y="458.00" text-anchor="start" fill="#486272" font-size="18" font-weight="450">非生产各自隔离。生产应用只沿经过批准的合同交换必要字段。</text>
+</g></svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 371" role="img" aria-labelledby="main-title description">
+<title id="main-title">DX 主线、VPN 备路与 TGW</title>
+<desc id="description">AWS CloudOps V2 原理示意图，节点文字和箭头标出作用域或者时间顺序。</desc>
+<g font-family="Noto Sans SC, Microsoft YaHei, sans-serif">
+<rect x="1.00" y="1" width="968.00" height="369" rx="16" fill="#f6f9fb" stroke="#bfd0dc" stroke-width="1.6"/>
+<text x="24.00" y="38.00" text-anchor="start" fill="#18354a" font-size="24" font-weight="720">DX 主线、VPN 备路与 TGW</text>
+<text x="24.00" y="96.00" text-anchor="start" fill="#167e89" font-size="20" font-weight="690">主线路</text>
+<rect x="210.00" y="61" width="204.00" height="65" rx="11" fill="#eaf1f6" stroke="#18354a" stroke-width="1.6"/><text x="312.00" y="90.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">企业边界</text><text x="312.00" y="112.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">BGP 邻居一</text>
+<path d="M 418.00,93 H 449.00" fill="none" stroke="#167e89" stroke-width="2"/><path d="M 457.00,93 l -11,-5 v 10 Z" fill="#167e89"/>
+<rect x="462.00" y="61" width="204.00" height="65" rx="11" fill="#e8f5f4" stroke="#167e89" stroke-width="1.6"/><text x="564.00" y="90.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">Transit VIF</text><text x="564.00" y="112.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">DX Gateway</text>
+<path d="M 670.00,93 H 701.00" fill="none" stroke="#167e89" stroke-width="2"/><path d="M 709.00,93 l -11,-5 v 10 Z" fill="#167e89"/>
+<rect x="714.00" y="61" width="204.00" height="65" rx="11" fill="#fff2e2" stroke="#b26925" stroke-width="1.6"/><text x="816.00" y="90.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">TGW</text><text x="816.00" y="112.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">DX attachment</text>
+<text x="24.00" y="191.00" text-anchor="start" fill="#b26925" font-size="20" font-weight="690">备线路</text>
+<rect x="210.00" y="156" width="204.00" height="65" rx="11" fill="#e8f5f4" stroke="#167e89" stroke-width="1.6"/><text x="312.00" y="185.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">独立边界</text><text x="312.00" y="207.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">BGP 邻居二</text>
+<path d="M 418.00,188 H 449.00" fill="none" stroke="#167e89" stroke-width="2"/><path d="M 457.00,188 l -11,-5 v 10 Z" fill="#167e89"/>
+<rect x="462.00" y="156" width="204.00" height="65" rx="11" fill="#fff2e2" stroke="#b26925" stroke-width="1.6"/><text x="564.00" y="185.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">S2S VPN</text><text x="564.00" y="207.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">两条 IPsec tunnel</text>
+<path d="M 670.00,188 H 701.00" fill="none" stroke="#167e89" stroke-width="2"/><path d="M 709.00,188 l -11,-5 v 10 Z" fill="#167e89"/>
+<rect x="714.00" y="156" width="204.00" height="65" rx="11" fill="#f3eef8" stroke="#625292" stroke-width="1.6"/><text x="816.00" y="185.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">TGW</text><text x="816.00" y="207.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">VPN attachment</text>
+<text x="24.00" y="286.00" text-anchor="start" fill="#167e89" font-size="20" font-weight="690">业务验收</text>
+<rect x="210.00" y="251" width="204.00" height="65" rx="11" fill="#fff2e2" stroke="#b26925" stroke-width="1.6"/><text x="312.00" y="280.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">双方 FIB</text><text x="312.00" y="302.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">比同前缀和更具体项</text>
+<path d="M 418.00,283 H 449.00" fill="none" stroke="#b26925" stroke-width="2" stroke-dasharray="7 5"/><path d="M 457.00,283 l -11,-5 v 10 Z" fill="#b26925"/>
+<rect x="462.00" y="251" width="204.00" height="65" rx="11" fill="#f3eef8" stroke="#625292" stroke-width="1.6"/><text x="564.00" y="280.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">中间检查</text><text x="564.00" y="302.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">状态与返回路径</text>
+<path d="M 670.00,283 H 701.00" fill="none" stroke="#b26925" stroke-width="2" stroke-dasharray="7 5"/><path d="M 709.00,283 l -11,-5 v 10 Z" fill="#b26925"/>
+<rect x="714.00" y="251" width="204.00" height="65" rx="11" fill="#eaf1f6" stroke="#18354a" stroke-width="1.6"/><text x="816.00" y="280.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">真实请求</text><text x="816.00" y="302.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">切换耗时与丢包</text>
+<text x="24.00" y="354.00" text-anchor="start" fill="#486272" font-size="18" font-weight="450">线路支持冗余。是否成功接管取决于双方实际路由和业务探针。</text>
+</g></svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 432" role="img" aria-labelledby="main-title description">
+<title id="main-title">浏览器发起的一次 SAML 认证</title>
+<desc id="description">AWS CloudOps V2 原理示意图，节点文字和箭头标出作用域或者时间顺序。</desc>
+<g font-family="Noto Sans SC, Microsoft YaHei, sans-serif">
+<rect x="1.00" y="1" width="968.00" height="430" rx="16" fill="#f6f9fb" stroke="#bfd0dc" stroke-width="1.6"/>
+<text x="24.00" y="38.00" text-anchor="start" fill="#18354a" font-size="24" font-weight="720">浏览器发起的一次 SAML 认证</text>
+<rect x="22.50" y="60" width="175.00" height="64" rx="11" fill="#eaf1f6" stroke="#18354a" stroke-width="1.6"/><text x="110.00" y="100.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">员工浏览器</text>
+<path d="M 110.00,124 V 388" stroke="#a4b6c2" stroke-dasharray="5 5"/>
+<rect x="272.50" y="60" width="175.00" height="64" rx="11" fill="#e8f5f4" stroke="#167e89" stroke-width="1.6"/><text x="360.00" y="100.00" text-anchor="middle" fill="#18354a" font-size="15" font-weight="690">AWS Access Portal</text>
+<path d="M 360.00,124 V 388" stroke="#a4b6c2" stroke-dasharray="5 5"/>
+<rect x="522.50" y="60" width="175.00" height="64" rx="11" fill="#fff2e2" stroke="#b26925" stroke-width="1.6"/><text x="610.00" y="100.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">Entra IdP</text>
+<path d="M 610.00,124 V 388" stroke="#a4b6c2" stroke-dasharray="5 5"/>
+<rect x="772.50" y="60" width="175.00" height="64" rx="11" fill="#f3eef8" stroke="#625292" stroke-width="1.6"/><text x="860.00" y="100.00" text-anchor="middle" fill="#18354a" font-size="19" font-weight="690">Identity Store</text>
+<path d="M 860.00,124 V 388" stroke="#a4b6c2" stroke-dasharray="5 5"/>
+<path d="M 110.00,164 H 352.00" fill="none" stroke="#167e89" stroke-width="2"/><path d="M 360.00,164 l -11,-5 v 10 Z" fill="#167e89"/>
+<text x="235.00" y="156.00" text-anchor="middle" fill="#18354a" font-size="18" font-weight="540">1. 进入 AWS 门户</text>
+<path d="M 360.00,207 H 118.00" fill="none" stroke="#b26925" stroke-width="2" stroke-dasharray="7 5"/><path d="M 110.00,207 l 11,-5 v 10 Z" fill="#b26925"/>
+<text x="235.00" y="199.00" text-anchor="middle" fill="#18354a" font-size="18" font-weight="540">2. 重定向并带认证请求</text>
+<path d="M 110.00,250 H 602.00" fill="none" stroke="#167e89" stroke-width="2"/><path d="M 610.00,250 l -11,-5 v 10 Z" fill="#167e89"/>
+<text x="360.00" y="242.00" text-anchor="middle" fill="#18354a" font-size="18" font-weight="540">3. 身份认证与条件访问</text>
+<path d="M 610.00,293 H 118.00" fill="none" stroke="#b26925" stroke-width="2" stroke-dasharray="7 5"/><path d="M 110.00,293 l 11,-5 v 10 Z" fill="#b26925"/>
+<text x="360.00" y="285.00" text-anchor="middle" fill="#18354a" font-size="18" font-weight="540">4. 返回签名 Response</text>
+<path d="M 110.00,336 H 352.00" fill="none" stroke="#167e89" stroke-width="2"/><path d="M 360.00,336 l -11,-5 v 10 Z" fill="#167e89"/>
+<text x="235.00" y="328.00" text-anchor="middle" fill="#18354a" font-size="18" font-weight="540">5. 向 ACS 提交断言</text>
+<path d="M 360.00,379 H 852.00" fill="none" stroke="#167e89" stroke-width="2"/><path d="M 860.00,379 l -11,-5 v 10 Z" fill="#167e89"/>
+<text x="610.00" y="371.00" text-anchor="middle" fill="#18354a" font-size="18" font-weight="540">6. 以 Subject 映射用户</text>
+<text x="24.00" y="417.00" text-anchor="start" fill="#486272" font-size="18" font-weight="450">时间向下。即使断言合法，也要能找到预配身份和后续分配。</text>
+</g></svg>

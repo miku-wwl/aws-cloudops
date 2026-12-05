@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 388" role="img" aria-labelledby="main-title description">
+<title id="main-title">治理 Home 与业务主区域可以不同</title>
+<desc id="description">AWS CloudOps V2 原理示意图，节点文字和箭头标出作用域或者时间顺序。</desc>
+<g font-family="Noto Sans SC, Microsoft YaHei, sans-serif">
+<rect x="1.00" y="1" width="968.00" height="386" rx="16" fill="#f6f9fb" stroke="#bfd0dc" stroke-width="1.6"/>
+<text x="24.00" y="38.00" text-anchor="start" fill="#18354a" font-size="24" font-weight="720">治理 Home 与业务主区域可以不同</text>
+<rect x="24.00" y="58" width="298.33" height="204" rx="11" fill="white" stroke="#18354a" stroke-width="1.6"/>
+<text x="173.17" y="90.00" text-anchor="middle" fill="#18354a" font-size="22" font-weight="720">治理边界</text>
+<rect x="36.00" y="108" width="274.33" height="65" rx="11" fill="#eaf1f6" stroke="#18354a" stroke-width="1.6"/><text x="173.17" y="137.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">Sydney home 候选</text><text x="173.17" y="159.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">Control Tower 控制面</text>
+<rect x="36.00" y="190" width="274.33" height="65" rx="11" fill="#eaf1f6" stroke="#18354a" stroke-width="1.6"/><text x="173.17" y="219.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">Governed Regions</text><text x="173.17" y="241.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">控制覆盖范围</text>
+<rect x="332.33" y="58" width="298.33" height="204" rx="11" fill="white" stroke="#167e89" stroke-width="1.6"/>
+<text x="481.50" y="90.00" text-anchor="middle" fill="#167e89" font-size="22" font-weight="720">NZ Primary</text>
+<rect x="344.33" y="108" width="274.33" height="65" rx="11" fill="#e8f5f4" stroke="#167e89" stroke-width="1.6"/><text x="481.50" y="137.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">ap-southeast-6</text><text x="481.50" y="159.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">业务主站 / opt-in</text>
+<rect x="344.33" y="190" width="274.33" height="65" rx="11" fill="#e8f5f4" stroke="#167e89" stroke-width="1.6"/><text x="481.50" y="219.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">本地网络、数据和密钥</text><text x="481.50" y="241.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">按服务核对配额</text>
+<rect x="640.67" y="58" width="298.33" height="204" rx="11" fill="white" stroke="#b26925" stroke-width="1.6"/>
+<text x="789.83" y="90.00" text-anchor="middle" fill="#b26925" font-size="22" font-weight="720">Sydney Secondary</text>
+<rect x="652.67" y="108" width="274.33" height="65" rx="11" fill="#fff2e2" stroke="#b26925" stroke-width="1.6"/><text x="789.83" y="137.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">ap-southeast-2</text><text x="789.83" y="159.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">次站 / 治理 home 候选</text>
+<rect x="652.67" y="190" width="274.33" height="65" rx="11" fill="#fff2e2" stroke="#b26925" stroke-width="1.6"/><text x="789.83" y="219.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">受控的 DR 容量</text><text x="789.83" y="241.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">按分类许可复制</text>
+<path d="M 173.17,297 H 781.83" fill="none" stroke="#167e89" stroke-width="2"/><path d="M 789.83,297 l -11,-5 v 10 Z" fill="#167e89"/>
+<text x="481.50" y="289.00" text-anchor="middle" fill="#18354a" font-size="18" font-weight="550">从候选 Home 管理 Governed Regions</text>
+<path d="M 481.50,339 H 781.83" fill="none" stroke="#b26925" stroke-width="2" stroke-dasharray="7 5"/><path d="M 789.83,339 l -11,-5 v 10 Z" fill="#b26925"/>
+<text x="635.67" y="331.00" text-anchor="middle" fill="#18354a" font-size="18" font-weight="550">按数据政策复制备份</text>
+<text x="24.00" y="376.00" text-anchor="start" fill="#486272" font-size="18" font-weight="450">区域端点、账户 opt-in、功能支持和数据批准各有证据。</text>
+</g></svg>

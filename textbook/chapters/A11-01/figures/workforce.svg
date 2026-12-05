@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 430" role="img" aria-labelledby="main-title description">
+<title id="main-title">两条身份链，一个授权边界</title>
+<desc id="description">AWS CloudOps V2 原理示意图，节点文字和箭头标出作用域或者时间顺序。</desc>
+<g font-family="Noto Sans SC, Microsoft YaHei, sans-serif">
+<rect x="1.00" y="1" width="968.00" height="428" rx="16" fill="#f6f9fb" stroke="#bfd0dc" stroke-width="1.6"/>
+<text x="24.00" y="38.00" text-anchor="start" fill="#18354a" font-size="24" font-weight="720">两条身份链，一个授权边界</text>
+<rect x="24.00" y="58" width="298.33" height="204" rx="11" fill="white" stroke="#18354a" stroke-width="1.6"/>
+<text x="173.17" y="90.00" text-anchor="middle" fill="#18354a" font-size="22" font-weight="720">人员身份源</text>
+<rect x="36.00" y="108" width="274.33" height="65" rx="11" fill="#eaf1f6" stroke="#18354a" stroke-width="1.6"/><text x="173.17" y="137.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">HR / Governance</text><text x="173.17" y="159.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">身份状态与审批</text>
+<rect x="36.00" y="190" width="274.33" height="65" rx="11" fill="#eaf1f6" stroke="#18354a" stroke-width="1.6"/><text x="173.17" y="219.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">Entra ID</text><text x="173.17" y="241.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">SSO 与目录配置</text>
+<rect x="332.33" y="58" width="298.33" height="204" rx="11" fill="white" stroke="#167e89" stroke-width="1.6"/>
+<text x="481.50" y="90.00" text-anchor="middle" fill="#167e89" font-size="22" font-weight="720">AWS 身份层</text>
+<rect x="344.33" y="108" width="274.33" height="65" rx="11" fill="#e8f5f4" stroke="#167e89" stroke-width="1.6"/><text x="481.50" y="137.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">Identity Center</text><text x="481.50" y="159.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">SAML 认证和账户分配</text>
+<rect x="344.33" y="190" width="274.33" height="65" rx="11" fill="#e8f5f4" stroke="#167e89" stroke-width="1.6"/><text x="481.50" y="219.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">Identity Store</text><text x="481.50" y="241.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">SCIM 配置对象与组</text>
+<rect x="640.67" y="58" width="298.33" height="204" rx="11" fill="white" stroke="#b26925" stroke-width="1.6"/>
+<text x="789.83" y="90.00" text-anchor="middle" fill="#b26925" font-size="22" font-weight="720">目标 AWS 账户</text>
+<rect x="652.67" y="108" width="274.33" height="65" rx="11" fill="#fff2e2" stroke="#b26925" stroke-width="1.6"/><text x="789.83" y="137.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">员工生成角色</text><text x="789.83" y="159.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">AWSReservedSSO 临时会话</text>
+<rect x="652.67" y="190" width="274.33" height="65" rx="11" fill="#fff2e2" stroke="#b26925" stroke-width="1.6"/><text x="789.83" y="219.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">工作负载角色</text><text x="789.83" y="241.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">CI OIDC 或运行时角色</text>
+<path d="M 173.17,297 H 473.50" fill="none" stroke="#167e89" stroke-width="2"/><path d="M 481.50,297 l -11,-5 v 10 Z" fill="#167e89"/>
+<text x="327.33" y="289.00" text-anchor="middle" fill="#18354a" font-size="18" font-weight="550">SAML 认证过程</text>
+<path d="M 173.17,339 H 473.50" fill="none" stroke="#b26925" stroke-width="2" stroke-dasharray="7 5"/><path d="M 481.50,339 l -11,-5 v 10 Z" fill="#b26925"/>
+<text x="327.33" y="331.00" text-anchor="middle" fill="#18354a" font-size="18" font-weight="550">SCIM 目录配置</text>
+<path d="M 481.50,381 H 781.83" fill="none" stroke="#167e89" stroke-width="2"/><path d="M 789.83,381 l -11,-5 v 10 Z" fill="#167e89"/>
+<text x="635.67" y="373.00" text-anchor="middle" fill="#18354a" font-size="18" font-weight="550">账户分配 → 角色会话</text>
+<text x="24.00" y="418.00" text-anchor="start" fill="#486272" font-size="18" font-weight="450">虚线标身份配置。员工和自动化的不同角色会话在资源侧分别求值。</text>
+</g></svg>

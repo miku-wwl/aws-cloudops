@@ -26,7 +26,12 @@
     "textbook/chapters/A09-02/chapter.md",
     "textbook/chapters/A10-01/chapter.md",
     "textbook/chapters/A10-02/chapter.md",
-    "textbook/chapters/FIN-01/chapter.md"
+    "textbook/chapters/FIN-01/chapter.md",
+    "docs/enterprise-foundations.md",
+    "textbook/chapters/A11-01/chapter.md",
+    "textbook/chapters/A11-02/chapter.md",
+    "textbook/chapters/A11-03/chapter.md",
+    "textbook/chapters/A11-04/chapter.md"
   ],
   "pdfs": [
     {
@@ -128,5 +133,293 @@
   "pdfZip": {
     "path": "textbook/dist/AWS-CloudOps-19讲-PDF合集-2026-11.zip",
     "sha256": "38760a5fc767ce0ca1bbcabc616d92803db9499cd03e89bf7f98cb85da2f3ec9"
+  },
+  "v2": {
+    "sourceCheckedOn": "2026-12-05",
+    "chapters": [
+      {
+        "id": "A11-01",
+        "markdown": {
+          "path": "textbook/chapters/A11-01/chapter.md",
+          "sha256": "d6839bfc0c43be95eb8b11843645abab14f0d7977575fabc38d3bc8af65c7dbe"
+        },
+        "pdf": {
+          "path": "textbook/dist/pdf/A11-01_Enterprise_Identity_and_Access_Governance.pdf",
+          "sha256": "372924a0e8b30f872dd380683caa9f7a6570e3f1e51fa16a6d4c2bee199a6eb1",
+          "pages": 15
+        },
+        "svg": [
+          {
+            "path": "textbook/chapters/A11-01/figures/authorization.svg",
+            "sha256": "44aea9a003170f8a2905708f82af735feefa6d97e6d53fdd15cb601614b0f96e"
+          },
+          {
+            "path": "textbook/chapters/A11-01/figures/break-glass.svg",
+            "sha256": "08779861bed0f663e714a58506ceeb60e348c3a1be3f9d22077d6416907176a5"
+          },
+          {
+            "path": "textbook/chapters/A11-01/figures/lifecycle.svg",
+            "sha256": "a3a7c4c0a55c9be49f6a415868fb704588de1f944df8ac76fcf8747433319bfc"
+          },
+          {
+            "path": "textbook/chapters/A11-01/figures/saml.svg",
+            "sha256": "4e9c7ea3c349ea6470ddabba346692083cf3150b626c86d8b61fa5876e1288f1"
+          },
+          {
+            "path": "textbook/chapters/A11-01/figures/scim.svg",
+            "sha256": "5143afe9c4ddd742c6a86648ffd2dfa48ebbd679abe409351f714e4b1eeef29d"
+          },
+          {
+            "path": "textbook/chapters/A11-01/figures/workforce.svg",
+            "sha256": "397eb59680592ebbb44c400806cc8800c8415cc364f69e27cfcd8e7c9d1a194f"
+          }
+        ],
+        "references": [
+          "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html",
+          "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+          "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/welcome.html",
+          "https://docs.aws.amazon.com/singlesignon/latest/userguide/abac.html",
+          "https://docs.aws.amazon.com/singlesignon/latest/userguide/emergency-access.html",
+          "https://docs.aws.amazon.com/singlesignon/latest/userguide/howtosessionduration.html",
+          "https://docs.aws.amazon.com/singlesignon/latest/userguide/identity-center-instances.html",
+          "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-idp.html",
+          "https://docs.aws.amazon.com/singlesignon/latest/userguide/multi-region-iam-identity-center.html",
+          "https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html",
+          "https://docs.aws.amazon.com/singlesignon/latest/userguide/prereqs-revoking-user-permissions.html",
+          "https://docs.aws.amazon.com/singlesignon/latest/userguide/referencingpermissionsets.html",
+          "https://docs.aws.amazon.com/singlesignon/latest/userguide/replicate-to-additional-region.html",
+          "https://docs.aws.amazon.com/singlesignon/latest/userguide/revoke-user-permissions.html",
+          "https://learn.microsoft.com/en-us/entra/identity/saas-apps/aws-single-sign-on-provisioning-tutorial",
+          "https://learn.microsoft.com/en-us/entra/identity/saas-apps/aws-single-sign-on-tutorial"
+        ],
+        "experiments": [
+          {
+            "path": "textbook/chapters/A11-01/lab.py",
+            "sha256": "c608e2f307f50b1021d6653f68229f906bdbd7990d7502e3f0b328b12ffc9a92"
+          },
+          {
+            "path": "textbook/chapters/A11-01/test_lab.py",
+            "sha256": "ac93130da44f841d9251be891df6a4dcc9c856dea415ceca1d90b3cd2c8068f6"
+          }
+        ]
+      },
+      {
+        "id": "A11-02",
+        "markdown": {
+          "path": "textbook/chapters/A11-02/chapter.md",
+          "sha256": "158593ca8733236a9c62f613fc3473b494832c97a8c1341e7054961ce56ec26b"
+        },
+        "pdf": {
+          "path": "textbook/dist/pdf/A11-02_Enterprise_Hybrid_and_Multi_Cloud_Networking.pdf",
+          "sha256": "3e126b9f852be9b3b38b27bb85e95cc82ae72c8ced6c2728472de75028995487",
+          "pages": 14
+        },
+        "svg": [
+          {
+            "path": "textbook/chapters/A11-02/figures/dns.svg",
+            "sha256": "30e13d6dbbe4cac52bf75bcbc74e3893190de0d54eadf4541aa2fcf6ab941c1f"
+          },
+          {
+            "path": "textbook/chapters/A11-02/figures/hybrid.svg",
+            "sha256": "a9498fec1e5b6a07babf2b4f95725d15b2966cd00ac5a0a2c321f1460e1309e4"
+          },
+          {
+            "path": "textbook/chapters/A11-02/figures/inspection.svg",
+            "sha256": "3bc7aa554d22d33400aed3a4d8357458ce916154808fef0197e08704669449c2"
+          },
+          {
+            "path": "textbook/chapters/A11-02/figures/redundancy.svg",
+            "sha256": "3cf082d92aabb0f8231c0a31bc0773d74fdbedc28a3dead94db7f716d6b88ead"
+          },
+          {
+            "path": "textbook/chapters/A11-02/figures/tgw.svg",
+            "sha256": "4618b4e31ea06e4312050324944d8c2340c0aab46625d9c8a4ef5f4328705db6"
+          },
+          {
+            "path": "textbook/chapters/A11-02/figures/withdrawal.svg",
+            "sha256": "1000ddd65af945dcbd4080b1bc6baf64c53b79e1b96e97a28fb88f901afc2ea8"
+          }
+        ],
+        "references": [
+          "https://developer.hashicorp.com/terraform/language/tests/mocking",
+          "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html",
+          "https://docs.aws.amazon.com/directconnect/latest/UserGuide/WorkingWithVirtualInterfaces.html",
+          "https://docs.aws.amazon.com/directconnect/latest/UserGuide/routing-and-bgp.html",
+          "https://docs.aws.amazon.com/network-firewall/latest/developerguide/architectures.html",
+          "https://docs.aws.amazon.com/network-firewall/latest/developerguide/tgw-firewall-considerations.html",
+          "https://docs.aws.amazon.com/vpc/latest/ipam/what-it-is-ipam.html",
+          "https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html",
+          "https://docs.aws.amazon.com/vpc/latest/userguide/route-tables-priority.html",
+          "https://docs.frrouting.org/en/latest/bgp.html",
+          "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview",
+          "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-optimize-routing",
+          "https://learn.microsoft.com/en-us/azure/expressroute/how-to-configure-coexisting-gateway-portal",
+          "https://learn.microsoft.com/en-us/azure/firewall/tutorial-hybrid-portal-policy",
+          "https://learn.microsoft.com/en-us/azure/virtual-network-manager/how-to-manage-ip-addresses-network-manager",
+          "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview",
+          "https://learn.microsoft.com/en-us/azure/virtual-wan/about-virtual-hub-routing-preference",
+          "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/route_table_association"
+        ],
+        "experiments": [
+          {
+            "path": "textbook/chapters/A11-02/lab.py",
+            "sha256": "b6b9ea0eed61158cb2d144ff9532a5c306ade16970cb2e443697558df2699a8e"
+          },
+          {
+            "path": "textbook/chapters/A11-02/test_lab.py",
+            "sha256": "c6a4d02dcd2eb0c9a403912f06bf97dea7baa81fb5042a03da2926e92c84218e"
+          },
+          {
+            "path": "textbook/chapters/A11-02/terraform/main.tf",
+            "sha256": "e6494e9282d479a4e20448a020a0b48e09a1c234a6c7fa967bd8248938ba99eb"
+          },
+          {
+            "path": "textbook/chapters/A11-02/terraform/network.tftest.hcl",
+            "sha256": "aed5462a5520d5fcc09f1aa5d80d3a8027e7b34eeeaa2614925d1164a7326edf"
+          }
+        ]
+      },
+      {
+        "id": "A11-03",
+        "markdown": {
+          "path": "textbook/chapters/A11-03/chapter.md",
+          "sha256": "35f88ff042b8aba0ff989fb15e3bd5744513e05f99ae0e63d8b1de7002860041"
+        },
+        "pdf": {
+          "path": "textbook/dist/pdf/A11-03_Banking_Cloud_Foundations.pdf",
+          "sha256": "b9403e862e63e9842c1de318a80f93ad48306b0844371f4203b9ab619711060e",
+          "pages": 13
+        },
+        "svg": [
+          {
+            "path": "textbook/chapters/A11-03/figures/accounts.svg",
+            "sha256": "68561803d08e43a644eca7a4ca026c849653c2831d09845f5caa2a15c6378e2f"
+          },
+          {
+            "path": "textbook/chapters/A11-03/figures/audit.svg",
+            "sha256": "79c591aedc0aceea5afec67d7fc9284a54b625ace39297a0906b20653e1190b7"
+          },
+          {
+            "path": "textbook/chapters/A11-03/figures/backup.svg",
+            "sha256": "133deca648f0b0d38233a685151daef3e13875d6b9c40d95c7e509a384259572"
+          },
+          {
+            "path": "textbook/chapters/A11-03/figures/disaster.svg",
+            "sha256": "beec712fa2f953bfa626964974c16f05e17723535b200109bb1b61d7c67a392a"
+          },
+          {
+            "path": "textbook/chapters/A11-03/figures/regions.svg",
+            "sha256": "259cf013e693a7e2c3207b40ac5e0182fb3af33cd197202f400e3eb7b69cb57a"
+          },
+          {
+            "path": "textbook/chapters/A11-03/figures/workloads.svg",
+            "sha256": "1563fececec78cf0d4ffac5c2f8bfb5e8a62a50c37defe36aeb1bb98d9b6ef0c"
+          }
+        ],
+        "references": [
+          "https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/",
+          "https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html",
+          "https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.html",
+          "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html",
+          "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html",
+          "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html",
+          "https://docs.aws.amazon.com/config/latest/developerguide/aggregate-data.html",
+          "https://docs.aws.amazon.com/controltower/latest/userguide/limits.html",
+          "https://docs.aws.amazon.com/controltower/latest/userguide/opt-in-region-considerations.html",
+          "https://docs.aws.amazon.com/controltower/latest/userguide/region-deny.html",
+          "https://docs.aws.amazon.com/general/latest/gr/controltower.html",
+          "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/multi-region-architecture.html",
+          "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/organizations-security.html",
+          "https://docs.aws.amazon.com/singlesignon/latest/userguide/regions.html",
+          "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+          "https://github.com/miku-wwl/ledgercore",
+          "https://github.com/miku-wwl/riskcase",
+          "https://www.legislation.govt.nz/act/public/2020/0031/latest/whole.html",
+          "https://www.privacy.org.nz/privacy-principles/12/",
+          "https://www.rbnz.govt.nz/regulation-and-supervision/deposit-takers-act/dta-standards-implementation-roadmap",
+          "https://www.rbnz.govt.nz/regulation-and-supervision/deposit-takers-act/dta-timeline",
+          "https://www.rbnz.govt.nz/regulation-and-supervision/oversight-of-banks/standards-and-requirements-for-banks/banks-outsourcing-policy"
+        ],
+        "experiments": [
+          {
+            "path": "textbook/chapters/A11-03/lab.py",
+            "sha256": "46dea8db9b97eab47cdd053dedb4196316bf77762967cd32123f91683e5976b9"
+          },
+          {
+            "path": "textbook/chapters/A11-03/test_lab.py",
+            "sha256": "c4d59c5b536a7b2177f92b47c50a02d336d2879ec821dee2d46588c27e2b86fe"
+          }
+        ]
+      },
+      {
+        "id": "A11-04",
+        "markdown": {
+          "path": "textbook/chapters/A11-04/chapter.md",
+          "sha256": "03b2e13ca1121aafc52588f33e976cf9355589c23c956221bb129208fb4c9823"
+        },
+        "pdf": {
+          "path": "textbook/dist/pdf/A11-04_Platform_Self_Service_and_Operational_Excellence.pdf",
+          "sha256": "06cbf945ccd2a8cdd141232eb78ab99e7b2d1e0db97f2db22c7b279734a45598",
+          "pages": 13
+        },
+        "svg": [
+          {
+            "path": "textbook/chapters/A11-04/figures/approval.svg",
+            "sha256": "79de584176220e43ddfed665e9a0f75138c5415c66e1c732eb1168fe010893e0"
+          },
+          {
+            "path": "textbook/chapters/A11-04/figures/day2.svg",
+            "sha256": "f12b76bebe80b36038a45f4c1c7f76f260dfff787d8cc615eecd8b31022c2130"
+          },
+          {
+            "path": "textbook/chapters/A11-04/figures/idp.svg",
+            "sha256": "cf62b9c53cb49526184d303c46951935a035e5738f83e9897d522ca80747bba9"
+          },
+          {
+            "path": "textbook/chapters/A11-04/figures/metrics.svg",
+            "sha256": "d1d5492c374a710a25933a98afbbeca00d9c5b019b02f7ca30e36943f19aff1d"
+          },
+          {
+            "path": "textbook/chapters/A11-04/figures/state-machine.svg",
+            "sha256": "4a1fdb62c736972b307e82b7608cf04db17b985561be2086de83205daa7498ec"
+          },
+          {
+            "path": "textbook/chapters/A11-04/figures/vending.svg",
+            "sha256": "918914fa0d4512a3ea8b55c6d62f38121d56e84c56e10835c2046af7f27c5e7d"
+          }
+        ],
+        "references": [
+          "https://developer.hashicorp.com/terraform/cli/commands/plan",
+          "https://developer.hashicorp.com/terraform/language/backend/s3",
+          "https://developer.hashicorp.com/terraform/language/providers/configuration",
+          "https://docs.aws.amazon.com/controltower/latest/userguide/2026-all.html",
+          "https://docs.aws.amazon.com/controltower/latest/userguide/aft-account-customization-options.html",
+          "https://docs.aws.amazon.com/controltower/latest/userguide/aft-overview.html",
+          "https://docs.aws.amazon.com/controltower/latest/userguide/aft-provisioning-framework.html",
+          "https://docs.aws.amazon.com/controltower/latest/userguide/limits.html",
+          "https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/welcome.html",
+          "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws",
+          "https://github.com/miku-wwl/devops-delivery/blob/781d61139d1e9ec20c3b81fa2c4149d7367e6362/.github/workflows/ci.yml",
+          "https://github.com/miku-wwl/kube-platform-control-plane/blob/3f57b6bfc8d24eaff302ab6576d8a52f69ff3285/internal/controller/infrastack_controller.go",
+          "https://github.com/miku-wwl/kube-platform-control-plane/blob/3f57b6bfc8d24eaff302ab6576d8a52f69ff3285/internal/terraform/executor.go",
+          "https://sre.google/workbook/implementing-slos/"
+        ],
+        "experiments": [
+          {
+            "path": "textbook/chapters/A11-04/lab.py",
+            "sha256": "c33ad4cef9bbe4c9b356a03c016cded210fecc2e632fb808b2dfbbe42b9f9de3"
+          },
+          {
+            "path": "textbook/chapters/A11-04/test_lab.py",
+            "sha256": "45fb6ee9615a21c6a440fc8d458dc65ee79b8cd3968cd6c8c1114c91b1bd183f"
+          }
+        ]
+      }
+    ],
+    "handbook": {
+      "path": "textbook/dist/AWS-CloudOps-V2-Enterprise-Cloud-Foundations-Handbook.pdf",
+      "pages": 55,
+      "sha256": "c9212da6720e9c42d5a9e9b7fb688ec678e5cf406418e07fcfb08934027230d7"
+    }
   }
 }

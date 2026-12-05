@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 374" role="img" aria-labelledby="main-title description">
+<title id="main-title">多账户与 OU 的责任拓扑</title>
+<desc id="description">AWS CloudOps V2 原理示意图，节点文字和箭头标出作用域或者时间顺序。</desc>
+<g font-family="Noto Sans SC, Microsoft YaHei, sans-serif">
+<rect x="1.00" y="1" width="968.00" height="372" rx="16" fill="#f6f9fb" stroke="#bfd0dc" stroke-width="1.6"/>
+<text x="24.00" y="38.00" text-anchor="start" fill="#18354a" font-size="24" font-weight="720">多账户与 OU 的责任拓扑</text>
+<rect x="24.00" y="58" width="298.33" height="286" rx="11" fill="white" stroke="#18354a" stroke-width="1.6"/>
+<text x="173.17" y="90.00" text-anchor="middle" fill="#18354a" font-size="22" font-weight="720">组织与安全</text>
+<rect x="36.00" y="108" width="274.33" height="65" rx="11" fill="#eaf1f6" stroke="#18354a" stroke-width="1.6"/><text x="173.17" y="137.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">Management Account</text><text x="173.17" y="159.00" text-anchor="middle" fill="#486272" font-size="16" font-weight="450">Organizations / Control Tower</text>
+<rect x="36.00" y="190" width="274.33" height="65" rx="11" fill="#eaf1f6" stroke="#18354a" stroke-width="1.6"/><text x="173.17" y="219.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">Security OU</text><text x="173.17" y="241.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">Log Archive Account</text>
+<rect x="36.00" y="272" width="274.33" height="65" rx="11" fill="#eaf1f6" stroke="#18354a" stroke-width="1.6"/><text x="173.17" y="301.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">Security OU</text><text x="173.17" y="323.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">Security Tooling Account</text>
+<rect x="332.33" y="58" width="298.33" height="286" rx="11" fill="white" stroke="#167e89" stroke-width="1.6"/>
+<text x="481.50" y="90.00" text-anchor="middle" fill="#167e89" font-size="22" font-weight="720">基础设施</text>
+<rect x="344.33" y="108" width="274.33" height="65" rx="11" fill="#e8f5f4" stroke="#167e89" stroke-width="1.6"/><text x="481.50" y="137.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">Infrastructure OU</text><text x="481.50" y="159.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">Network Account</text>
+<rect x="344.33" y="190" width="274.33" height="65" rx="11" fill="#e8f5f4" stroke="#167e89" stroke-width="1.6"/><text x="481.50" y="219.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">Infrastructure OU</text><text x="481.50" y="241.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">Shared Services Account</text>
+<rect x="344.33" y="272" width="274.33" height="65" rx="11" fill="#e8f5f4" stroke="#167e89" stroke-width="1.6"/><text x="481.50" y="301.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">Backup 子 OU</text><text x="481.50" y="323.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">独立 Backup Account</text>
+<rect x="640.67" y="58" width="298.33" height="286" rx="11" fill="white" stroke="#b26925" stroke-width="1.6"/>
+<text x="789.83" y="90.00" text-anchor="middle" fill="#b26925" font-size="22" font-weight="720">工作负载</text>
+<rect x="652.67" y="108" width="274.33" height="65" rx="11" fill="#fff2e2" stroke="#b26925" stroke-width="1.6"/><text x="789.83" y="137.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">Workloads OU</text><text x="789.83" y="159.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">Production / Non-production</text>
+<rect x="652.67" y="190" width="274.33" height="65" rx="11" fill="#fff2e2" stroke="#b26925" stroke-width="1.6"/><text x="789.83" y="219.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">Sandbox OU</text><text x="789.83" y="241.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">隔离试验</text>
+<rect x="652.67" y="272" width="274.33" height="65" rx="11" fill="#fff2e2" stroke="#b26925" stroke-width="1.6"/><text x="789.83" y="301.00" text-anchor="middle" fill="#18354a" font-size="21" font-weight="690">Suspended OU</text><text x="789.83" y="323.00" text-anchor="middle" fill="#486272" font-size="17" font-weight="450">保留 · 审计</text>
+<text x="24.00" y="362.00" text-anchor="start" fill="#486272" font-size="18" font-weight="450">OU 用于政策继承。账户隔离日常操作、记录与恢复职责。</text>
+</g></svg>

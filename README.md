@@ -10,6 +10,12 @@ AWS CloudOps 的 19 讲以云运维故障为线索，结合机制图、配置和
 
 [V1.0.0 正式 Release](https://github.com/miku-wwl/aws-cloudops/releases/tag/v1.0.0) 对应 242 页。上面的现行合集为 243 页，收录第 02 讲的 V1.1 更新。
 
+## V2 企业云基础平台补充教材
+
+新增第 20–23 讲，覆盖企业身份治理、混合云网络、银行多账户与多区域设计、平台自助交付。第 1–19 讲与正式 PDF 保持原冻结版。
+
+[四讲与实验入口](docs/enterprise-foundations.md) · [下载 V2 合并教材](textbook/dist/AWS-CloudOps-V2-Enterprise-Cloud-Foundations-Handbook.pdf)
+
 ## 19 讲目录
 
 | 讲 | 编号 | 标题 | 页数 | PDF |

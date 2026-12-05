@@ -20,6 +20,7 @@ jobs:
           python-version: '3.13'
       - run: python -m pip install --disable-pip-version-check pypdf==6.21.4
       - run: python docs/verify_learning.py
+      - run: python docs/verify_v2.py
   terraform-offline:
     name: Representative Terraform mock tests
     runs-on: ubuntu-24.04
@@ -40,6 +41,37 @@ jobs:
       - run: terraform -chdir=textbook/chapters/A09-01/labs/02-state-backend init -backend=false -input=false -no-color
       - run: terraform -chdir=textbook/chapters/A09-01/labs/02-state-backend validate -no-color
       - run: terraform -chdir=textbook/chapters/A09-01/labs/02-state-backend test -no-color
+      - name: Validate V2 network fixture with an offline mock provider
+        working-directory: textbook/chapters/A11-02/terraform
+        run: |
+          terraform fmt -check -recursive -diff
+          terraform init -backend=false -input=false -no-color
+          terraform validate -no-color
+          terraform test -no-color
+  foundations-models:
+    name: Enterprise foundations models and publication dependency audit
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13'
+      - name: Execute four independent local experiment suites
+        run: |
+          set -euo pipefail
+          for chapter in A11-01 A11-02 A11-03 A11-04; do
+            python -B -m unittest discover -s "textbook/chapters/$chapter" -v
+          done
+      - name: Validate commit whitespace
+        run: git diff --check HEAD^ HEAD
+      - name: Check publication runtime dependencies
+        run: |
+          python -m pip install --disable-pip-version-check pip-audit==2.10.1
+          printf '%s\n' 'pypdf==6.21.4' > "$RUNNER_TEMP/learning-requirements.txt"
+          python -m pip_audit --disable-pip --no-deps -r "$RUNNER_TEMP/learning-requirements.txt"
   secret-scan:
     name: Secret scan of the current learning tree
     runs-on: ubuntu-24.04
